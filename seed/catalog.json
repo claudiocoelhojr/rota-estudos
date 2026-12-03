@@ -1,0 +1,1271 @@
+{
+  "version": 1,
+  "trilhaUrl": "https://arthurferreirareis.com.br/trilha/",
+  "roadmapUrl": "https://roadmap.sh/data-engineer",
+  "modules": [
+    {
+      "id": "prep",
+      "title": "Preparação",
+      "description": "Ambiente de trabalho e contexto dos dados.",
+      "order": 0,
+      "origin": "trilha",
+      "objectives": [
+        {
+          "id": "prep-01",
+          "title": "Terminal e arquivos",
+          "description": "Navegar por diretórios e usar comandos de terminal.",
+          "minutes": 35,
+          "requires": [],
+          "resources": [
+            "git",
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "prep-02",
+          "title": "Git no dia a dia",
+          "description": "Usar branch, merge e pull request em um repositório de treino.",
+          "minutes": 60,
+          "requires": [
+            "prep-01"
+          ],
+          "resources": [
+            "git",
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "prep-03",
+          "title": "Ambiente Databricks",
+          "description": "Preparar um workspace na Free Edition.",
+          "minutes": 40,
+          "requires": [
+            "prep-02"
+          ],
+          "resources": [
+            "git",
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "prep-04",
+          "title": "Conhecer o Mercado Ipê",
+          "description": "Identificar entidades e o contexto dos dados de estudo.",
+          "minutes": 35,
+          "requires": [
+            "prep-03"
+          ],
+          "resources": [
+            "git",
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "prep-05",
+          "title": "Explorar os dados iniciais",
+          "description": "Conferir arquivos, tabelas e chaves disponíveis.",
+          "minutes": 45,
+          "requires": [
+            "prep-04"
+          ],
+          "resources": [
+            "git",
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "description": "Consultas, mudanças de esquema e desempenho.",
+      "order": 1,
+      "origin": "trilha",
+      "objectives": [
+        {
+          "id": "sql-01",
+          "title": "SELECT e filtros",
+          "description": "Revisar projeção, filtros e ordenação.",
+          "minutes": 35,
+          "requires": [
+            "prep-05"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-02",
+          "title": "Agregações",
+          "description": "Conferir GROUP BY, HAVING e o grão do resultado.",
+          "minutes": 45,
+          "requires": [
+            "sql-01"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-03",
+          "title": "JOINs e cardinalidade",
+          "description": "Validar cardinalidade e duplicações com exemplos pequenos.",
+          "minutes": 70,
+          "requires": [
+            "sql-02"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-04",
+          "title": "Combinando consultas",
+          "description": "Praticar operações de conjunto e comparações entre resultados.",
+          "minutes": 50,
+          "requires": [
+            "sql-03"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-05",
+          "title": "NULL em consultas",
+          "description": "Distinguir valores ausentes, comparações e agregações.",
+          "minutes": 55,
+          "requires": [
+            "sql-04"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-06",
+          "title": "CTEs e subconsultas",
+          "description": "Organizar uma análise em etapas com resultados conferíveis.",
+          "minutes": 50,
+          "requires": [
+            "sql-05"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-07",
+          "title": "Definição de tabelas",
+          "description": "Praticar DDL, tipos e restrições em tabelas de estudo.",
+          "minutes": 60,
+          "requires": [
+            "sql-06"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-08",
+          "title": "Funções de janela",
+          "description": "Comparar partições, ordenação e janelas móveis.",
+          "minutes": 70,
+          "requires": [
+            "sql-07"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-09",
+          "title": "SQL aplicado",
+          "description": "Combinar agrupamentos, junções e janelas em um cenário.",
+          "minutes": 60,
+          "requires": [
+            "sql-08"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-10",
+          "title": "Revisão de consultas",
+          "description": "Validar resultados, grão e casos extremos.",
+          "minutes": 50,
+          "requires": [
+            "sql-09"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-11",
+          "title": "Manipulação de dados",
+          "description": "Praticar INSERT, UPDATE e DELETE com dados de treino.",
+          "minutes": 60,
+          "requires": [
+            "sql-10"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-12",
+          "title": "MERGE e idempotência",
+          "description": "Atualizar tabelas sem duplicar registros ao repetir uma carga.",
+          "minutes": 65,
+          "requires": [
+            "sql-11"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "sql-13",
+          "title": "EXPLAIN e desempenho",
+          "description": "Ler planos de execução e testar alternativas de consulta.",
+          "minutes": 70,
+          "requires": [
+            "sql-12"
+          ],
+          "resources": [
+            "lemur",
+            "lc",
+            "teo"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "py",
+      "title": "Python",
+      "description": "Da linguagem ao primeiro fluxo com dados.",
+      "order": 2,
+      "origin": "trilha",
+      "objectives": [
+        {
+          "id": "py-01",
+          "title": "Tipos e controle de fluxo",
+          "description": "Revisar tipos, condições, loops e conversões.",
+          "minutes": 45,
+          "requires": [
+            "prep-02"
+          ],
+          "resources": [
+            "curso-py",
+            "automate"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "py-02",
+          "title": "Coleções",
+          "description": "Escolher entre listas, tuplas, conjuntos e dicionários.",
+          "minutes": 45,
+          "requires": [
+            "py-01"
+          ],
+          "resources": [
+            "curso-py",
+            "automate"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "py-03",
+          "title": "Comprehensions",
+          "description": "Transformar e filtrar dados com comprehensions legíveis.",
+          "minutes": 45,
+          "requires": [
+            "py-02"
+          ],
+          "resources": [
+            "curso-py",
+            "automate"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "py-04",
+          "title": "Funções",
+          "description": "Praticar argumentos, retornos e divisão de responsabilidades.",
+          "minutes": 60,
+          "requires": [
+            "py-03"
+          ],
+          "resources": [
+            "curso-py",
+            "automate"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "py-05",
+          "title": "Texto e datas",
+          "description": "Normalizar strings e converter datas de fontes diferentes.",
+          "minutes": 50,
+          "requires": [
+            "py-04"
+          ],
+          "resources": [
+            "curso-py",
+            "automate"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "py-06",
+          "title": "Arquivos e formatos",
+          "description": "Ler e escrever CSV e JSON com cuidado com codificação.",
+          "minutes": 65,
+          "requires": [
+            "py-05"
+          ],
+          "resources": [
+            "curso-py",
+            "automate"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "py-07",
+          "title": "Exceções",
+          "description": "Tratar erros esperados e manter mensagens que ajudem na investigação.",
+          "minutes": 50,
+          "requires": [
+            "py-06"
+          ],
+          "resources": [
+            "curso-py",
+            "automate"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "py-08",
+          "title": "Ambiente de projeto",
+          "description": "Usar dependências e separar módulos de scripts de execução.",
+          "minutes": 55,
+          "requires": [
+            "py-07"
+          ],
+          "resources": [
+            "curso-py",
+            "automate"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "py-09",
+          "title": "APIs HTTP",
+          "description": "Paginar uma API pública e lidar com falhas de rede.",
+          "minutes": 85,
+          "requires": [
+            "py-08"
+          ],
+          "resources": [
+            "curso-py",
+            "automate"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "py-10",
+          "title": "Testes com pytest",
+          "description": "Testar transformações e condições de falha.",
+          "minutes": 65,
+          "requires": [
+            "py-09"
+          ],
+          "resources": [
+            "curso-py",
+            "automate"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "py-11",
+          "title": "Análise com pandas",
+          "description": "Limpar, misturar e resumir conjuntos de dados tabulares.",
+          "minutes": 80,
+          "requires": [
+            "py-10"
+          ],
+          "resources": [
+            "curso-py",
+            "automate"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "mod",
+      "title": "Modelagem",
+      "description": "Grão, dimensões e camadas de dados.",
+      "order": 3,
+      "origin": "trilha",
+      "objectives": [
+        {
+          "id": "mod-01",
+          "title": "Entidades e relacionamentos",
+          "description": "Descrever entidades, chaves e cardinalidade.",
+          "minutes": 60,
+          "requires": [
+            "sql-03",
+            "sql-06"
+          ],
+          "resources": [
+            "kimball"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "mod-02",
+          "title": "Normalização",
+          "description": "Identificar dependências e reduzir redundância.",
+          "minutes": 65,
+          "requires": [
+            "mod-01"
+          ],
+          "resources": [
+            "kimball"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "mod-03",
+          "title": "Esquema estrela",
+          "description": "Separar fatos de dimensões em um caso de BI.",
+          "minutes": 70,
+          "requires": [
+            "mod-02"
+          ],
+          "resources": [
+            "kimball"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "mod-04",
+          "title": "Grão e métricas",
+          "description": "Declarar o grão antes de definir fatos e medidas.",
+          "minutes": 65,
+          "requires": [
+            "mod-03"
+          ],
+          "resources": [
+            "kimball"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "mod-05",
+          "title": "Dimensões e calendário",
+          "description": "Construir dimensões que permitam filtros consistentes.",
+          "minutes": 65,
+          "requires": [
+            "mod-04"
+          ],
+          "resources": [
+            "kimball"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "mod-06",
+          "title": "Histórico dimensional",
+          "description": "Comparar SCD tipos 1 e 2.",
+          "minutes": 75,
+          "requires": [
+            "mod-05"
+          ],
+          "resources": [
+            "kimball"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "mod-07",
+          "title": "Arquitetura medallion",
+          "description": "Organizar transformações entre bronze, silver e gold.",
+          "minutes": 75,
+          "requires": [
+            "mod-06"
+          ],
+          "resources": [
+            "kimball"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "mod-08",
+          "title": "Modelo de ponta a ponta",
+          "description": "Validar o desenho e as consultas de um modelo pequeno.",
+          "minutes": 90,
+          "requires": [
+            "mod-07"
+          ],
+          "resources": [
+            "kimball"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "spark",
+      "title": "Spark",
+      "description": "Processamento distribuído e tabelas Delta.",
+      "order": 4,
+      "origin": "trilha",
+      "objectives": [
+        {
+          "id": "spark-01",
+          "title": "Arquitetura do Spark",
+          "description": "Entender driver, executores, partições e avaliação preguiçosa.",
+          "minutes": 65,
+          "requires": [
+            "py-09",
+            "mod-01"
+          ],
+          "resources": [
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "spark-02",
+          "title": "DataFrame API",
+          "description": "Selecionar, agrupar e transformar DataFrames.",
+          "minutes": 75,
+          "requires": [
+            "spark-01"
+          ],
+          "resources": [
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "spark-03",
+          "title": "Junções e particionamento",
+          "description": "Testar estratégias de junção e distribuição de dados.",
+          "minutes": 75,
+          "requires": [
+            "spark-02"
+          ],
+          "resources": [
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "spark-04",
+          "title": "Shuffle e desempenho",
+          "description": "Interpretar o custo de shuffles e conferir partições.",
+          "minutes": 80,
+          "requires": [
+            "spark-03"
+          ],
+          "resources": [
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "spark-05",
+          "title": "Delta Lake",
+          "description": "Usar histórico de tabela e operações de escrita em Delta.",
+          "minutes": 80,
+          "requires": [
+            "spark-04"
+          ],
+          "resources": [
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "spark-06",
+          "title": "Streaming no Spark",
+          "description": "Praticar janelas, checkpoint e processamento incremental.",
+          "minutes": 90,
+          "requires": [
+            "spark-05"
+          ],
+          "resources": [
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "spark-07",
+          "title": "Prática com Spark e Delta",
+          "description": "Montar uma transformação reproduzível em Databricks.",
+          "minutes": 95,
+          "requires": [
+            "spark-06"
+          ],
+          "resources": [
+            "databricks"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "pipe",
+      "title": "Pipelines",
+      "description": "Cargas confiáveis e operação de dados.",
+      "order": 5,
+      "origin": "trilha",
+      "objectives": [
+        {
+          "id": "pipe-01",
+          "title": "Carga incremental",
+          "description": "Processar novas linhas sem recarregar todo o histórico.",
+          "minutes": 75,
+          "requires": [
+            "py-10",
+            "mod-07",
+            "spark-05"
+          ],
+          "resources": [
+            "zoom"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "pipe-02",
+          "title": "Idempotência e retomada",
+          "description": "Executar duas vezes e confirmar que a saída permanece estável.",
+          "minutes": 75,
+          "requires": [
+            "pipe-01"
+          ],
+          "resources": [
+            "zoom"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "pipe-03",
+          "title": "Qualidade de dados",
+          "description": "Criar verificações de duplicidade, nulidade e integridade.",
+          "minutes": 75,
+          "requires": [
+            "pipe-02"
+          ],
+          "resources": [
+            "zoom"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "pipe-04",
+          "title": "Orquestração",
+          "description": "Modelar dependências, agendamentos e reexecuções.",
+          "minutes": 85,
+          "requires": [
+            "pipe-03"
+          ],
+          "resources": [
+            "zoom"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "pipe-05",
+          "title": "Observabilidade e tratamento de falhas",
+          "description": "Criar logs e diagnosticar uma execução quebrada.",
+          "minutes": 70,
+          "requires": [
+            "pipe-04"
+          ],
+          "resources": [
+            "zoom"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "pipe-06",
+          "title": "CI/CD para dados",
+          "description": "Executar testes e promover mudanças por ambiente.",
+          "minutes": 85,
+          "requires": [
+            "pipe-05"
+          ],
+          "resources": [
+            "zoom"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "pipe-07",
+          "title": "LGPD e proteção de dados",
+          "description": "Trabalhar com dados de treino e documentar controles básicos.",
+          "minutes": 60,
+          "requires": [
+            "pipe-06"
+          ],
+          "resources": [
+            "zoom"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "title": "Carreira",
+      "description": "Evidências de trabalho, comunicação e entrevistas.",
+      "order": 6,
+      "origin": "trilha",
+      "objectives": [
+        {
+          "id": "car-01",
+          "title": "Organizar portfólio",
+          "description": "Escolher projetos que demonstrem decisões de engenharia.",
+          "minutes": 60,
+          "requires": [],
+          "resources": [
+            "handbook",
+            "wiki"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "car-02",
+          "title": "Documentar uma entrega",
+          "description": "Explicar como rodar e verificar um projeto.",
+          "minutes": 60,
+          "requires": [
+            "car-01"
+          ],
+          "resources": [
+            "handbook",
+            "wiki"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "car-03",
+          "title": "Comunicar uma decisão técnica",
+          "description": "Escrever sobre o problema, a decisão e o resultado do projeto.",
+          "minutes": 60,
+          "requires": [
+            "car-02"
+          ],
+          "resources": [
+            "handbook",
+            "wiki"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "car-04",
+          "title": "Praticar entrevistas",
+          "description": "Resolver problemas de SQL, Python e modelagem com explicação.",
+          "minutes": 75,
+          "requires": [
+            "car-03"
+          ],
+          "resources": [
+            "handbook",
+            "wiki"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "car-05",
+          "title": "Simular uma entrevista",
+          "description": "Treinar apresentação, perguntas e feedback.",
+          "minutes": 85,
+          "requires": [
+            "car-04"
+          ],
+          "resources": [
+            "handbook",
+            "wiki"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "est",
+      "title": "Estatística aplicada",
+      "description": "Leitura de dados, amostragem e inferência.",
+      "order": 7,
+      "origin": "roadmap",
+      "objectives": [
+        {
+          "id": "est-01",
+          "title": "Estatística descritiva",
+          "description": "Comparar mediana, média, dispersão e valores extremos.",
+          "minutes": 60,
+          "requires": [],
+          "resources": [
+            "stats"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "est-02",
+          "title": "Distribuições e amostragem",
+          "description": "Escolher resumos e reconhecer viés de amostragem.",
+          "minutes": 65,
+          "requires": [
+            "est-01"
+          ],
+          "resources": [
+            "stats"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "est-03",
+          "title": "Regressão e testes de hipótese",
+          "description": "Interpretar estimativas, incerteza e p-valores.",
+          "minutes": 90,
+          "requires": [
+            "est-02"
+          ],
+          "resources": [
+            "stats"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "fund",
+      "title": "Fundamentos de computação",
+      "description": "Linux, redes e HTTP.",
+      "order": 8,
+      "origin": "roadmap",
+      "objectives": [
+        {
+          "id": "fund-01",
+          "title": "Linux e shell",
+          "description": "Praticar permissões, processos e pipelines de terminal.",
+          "minutes": 60,
+          "requires": [],
+          "resources": [
+            "handbook"
+          ],
+          "url": null,
+          "verifiedAt": null
+        },
+        {
+          "id": "fund-02",
+          "title": "Redes e HTTP",
+          "description": "Rastrear DNS, TLS, requisições e códigos de resposta.",
+          "minutes": 60,
+          "requires": [
+            "fund-01"
+          ],
+          "resources": [
+            "handbook"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "description": "Empacotamento de pipelines.",
+      "order": 9,
+      "origin": "roadmap",
+      "objectives": [
+        {
+          "id": "docker-01",
+          "title": "Imagem, contêiner e volumes",
+          "description": "Executar uma ingestão em um contêiner com dados persistentes.",
+          "minutes": 110,
+          "requires": [
+            "fund-01"
+          ],
+          "resources": [
+            "zoom"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "air",
+      "title": "Airflow",
+      "description": "Agendamento e reexecução.",
+      "order": 10,
+      "origin": "roadmap",
+      "objectives": [
+        {
+          "id": "air-01",
+          "title": "DAGs e backfill",
+          "description": "Orquestrar ingestão, transformação e validação.",
+          "minutes": 120,
+          "requires": [
+            "pipe-04",
+            "docker-01"
+          ],
+          "resources": [
+            "zoom"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "dbt",
+      "title": "dbt",
+      "description": "Transformações SQL versionadas.",
+      "order": 11,
+      "origin": "roadmap",
+      "objectives": [
+        {
+          "id": "dbt-01",
+          "title": "Modelos e testes",
+          "description": "Criar um modelo SQL com dependências e testes de dados.",
+          "minutes": 100,
+          "requires": [
+            "sql-06",
+            "mod-03"
+          ],
+          "resources": [
+            "dbt"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud",
+      "description": "Serviços básicos de dados e custo.",
+      "order": 12,
+      "origin": "roadmap",
+      "objectives": [
+        {
+          "id": "cloud-01",
+          "title": "Storage, IAM e custos",
+          "description": "Criar um fluxo pequeno com armazenamento e acesso mínimo.",
+          "minutes": 100,
+          "requires": [
+            "fund-02"
+          ],
+          "resources": [
+            "zoom"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "kafka",
+      "title": "Streaming e Kafka",
+      "description": "Eventos e consumo assíncrono.",
+      "order": 13,
+      "origin": "roadmap",
+      "objectives": [
+        {
+          "id": "kafka-01",
+          "title": "Tópicos e offsets",
+          "description": "Comparar retenção, grupos de consumo e reprocessamento.",
+          "minutes": 100,
+          "requires": [
+            "fund-02",
+            "spark-06"
+          ],
+          "resources": [
+            "zoom"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "nosql",
+      "title": "Armazenamento de dados",
+      "description": "Alternativas ao banco relacional.",
+      "order": 14,
+      "origin": "roadmap",
+      "objectives": [
+        {
+          "id": "nosql-01",
+          "title": "NoSQL, lake e warehouse",
+          "description": "Comparar formatos e padrões de consulta.",
+          "minutes": 70,
+          "requires": [
+            "mod-01"
+          ],
+          "resources": [
+            "wiki"
+          ],
+          "url": null,
+          "verifiedAt": null
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "git",
+      "title": "Pro Git",
+      "url": "https://git-scm.com/book/pt-br/v2",
+      "format": "Livro",
+      "language": "Português",
+      "signal": "Forte",
+      "note": "Capítulos 1 a 3 para Git e branches.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "curso-py",
+      "title": "Python 3 · Curso em Vídeo",
+      "url": "https://www.cursoemvideo.com/curso/",
+      "format": "Vídeo",
+      "language": "Português",
+      "signal": "Forte",
+      "note": "Buscar os Mundos 2 e 3.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "automate",
+      "title": "Automate the Boring Stuff with Python",
+      "url": "https://automatetheboringstuff.com/",
+      "format": "Livro",
+      "language": "Inglês",
+      "signal": "Médio",
+      "note": "Usar capítulos sobre arquivos, CSV e JSON.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "lemur",
+      "title": "DataLemur · SQL Tutorial",
+      "url": "https://datalemur.com/sql-tutorial",
+      "format": "Prática",
+      "language": "Inglês",
+      "signal": "Médio",
+      "note": "Praticar janelas e CTEs.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "lc",
+      "title": "LeetCode · SQL 50",
+      "url": "https://leetcode.com/studyplan/top-sql-50/",
+      "format": "Prática",
+      "language": "Inglês",
+      "signal": "Médio",
+      "note": "Usar a lista gratuita de exercícios.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "teo",
+      "title": "Téo Me Why · SQL",
+      "url": "https://www.youtube.com/watch?v=PXftBr56Tow&list=PLvlkVRRKOYFQrPsRLU-53-No8c4e-RvHk",
+      "format": "Vídeo",
+      "language": "Português",
+      "signal": "Médio",
+      "note": "Revisão opcional dos fundamentos.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "stats",
+      "title": "StatQuest · Statistics Fundamentals",
+      "url": "https://www.youtube.com/@statquest",
+      "format": "Vídeo",
+      "language": "Inglês",
+      "signal": "Forte",
+      "note": "Reforçar intuição de regressão e distribuições.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "kimball",
+      "title": "Kimball · Dimensional Modeling Techniques",
+      "url": "https://www.kimballgroup.com/techniques/dimensional-modeling-techniques/",
+      "format": "Referência",
+      "language": "Inglês",
+      "signal": "Médio",
+      "note": "Aplicar grão, estrela e SCD a um modelo de BI.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "databricks",
+      "title": "Databricks Free Edition",
+      "url": "https://www.databricks.com/learn/free-edition",
+      "format": "Laboratório",
+      "language": "Inglês",
+      "signal": "Oficial",
+      "note": "Usar o ambiente gratuito para Spark e Delta.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "zoom",
+      "title": "Data Engineering Zoomcamp",
+      "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+      "format": "Curso",
+      "language": "Inglês",
+      "signal": "Forte",
+      "note": "Usar módulos de infraestrutura e pipelines.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "dbt",
+      "title": "dbt Fundamentals",
+      "url": "https://learn.getdbt.com/courses/dbt-fundamentals",
+      "format": "Curso",
+      "language": "Inglês",
+      "signal": "Médio",
+      "note": "Conferir o ambiente exigido antes de começar.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "handbook",
+      "title": "Data Engineer Handbook",
+      "url": "https://github.com/DataExpert-io/data-engineer-handbook",
+      "format": "Referência",
+      "language": "Inglês",
+      "signal": "Médio",
+      "note": "Usar como catálogo para aprofundar os temas.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    },
+    {
+      "id": "wiki",
+      "title": "Data Engineering Wiki",
+      "url": "https://github.com/adrianbr/data-engineering-wiki",
+      "format": "Referência",
+      "language": "Inglês",
+      "signal": "Médio",
+      "note": "Consultar como mapa de temas.",
+      "cost": "Acesso gratuito ao conteúdo indicado",
+      "verifiedAt": null
+    }
+  ]
+}
