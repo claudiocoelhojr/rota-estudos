@@ -99,6 +99,7 @@ function saveTask(ctx: Context, body: Payload) {
   if (existing) {
     db.run('UPDATE tasks SET title=?,kind=?,origin=?,minutes=?,checklist=? WHERE id=?', title, kind, origin, minutes, checklist, existing.id);
     event(ctx, 'task.updated', existing.id, { title, kind, origin, minutes, checklist: JSON.parse(checklist) });
+    if (body.bucket != null && body.bucket !== existing.bucket) moveTask(ctx, { id: existing.id, bucket: body.bucket });
     return existing.id;
   }
   const objectiveId = body.objectiveId == null ? null : word(body.objectiveId, 90, 'objetivo');
