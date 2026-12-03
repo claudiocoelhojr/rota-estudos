@@ -6,12 +6,24 @@ Planejador pessoal de estudos de Engenharia de Dados. O Rota abre em **Hoje**, o
 
 Pré-requisito: Node.js 24.11 ou mais recente.
 
-1. Extraia o projeto e abra um PowerShell na pasta `rota`.
-2. Execute `npm start`. Se o PowerShell bloquear `npm.ps1`, execute `npm.cmd start`.
+1. Clone o repositório ou extraia o projeto e abra um PowerShell na pasta que contém `package.json`.
+2. Execute `npm.cmd start`.
 3. Abra [http://127.0.0.1:3000](http://127.0.0.1:3000).
 4. No primeiro acesso, use o código que aparece no terminal e crie sua senha. Mantenha o terminal aberto enquanto usa o app.
 
-O banco é criado em `data/rota.sqlite`. Exporte o histórico em JSON ou CSV em **Ajustes**. O JSON inclui os registros completos e o CSV usa a coluna `dataset` para identificar cada conjunto de dados. Para mudar a porta, defina `ROTA_PORT` no ambiente ou em `.env`.
+### Configuração local
+
+O app já funciona com os valores padrão. Para personalizar a configuração, rode `Copy-Item .env.example .env` uma vez e edite o arquivo `.env`.
+
+| Variável | Padrão | Uso |
+| --- | --- | --- |
+| `ROTA_PORT` | `3000` | Porta do servidor local. Se mudar, use a nova porta no endereço do navegador. |
+| `ROTA_DB` | `data/rota.sqlite` | Caminho do banco SQLite. Prefira manter o banco na pasta `data/`. |
+| `ROTA_PASSWORD` | Definida no primeiro acesso | Opcional. Só é aplicada ao iniciar com um banco sem senha. |
+
+Versione o `.env.example` com valores de exemplo. O `.gitignore` mantém o `.env` e o banco fora do repositório. Guarde as exportações do seu histórico em uma pasta pessoal.
+
+Exporte o histórico em JSON ou CSV em **Ajustes**. O JSON inclui os registros completos e o CSV usa a coluna `dataset` para identificar cada conjunto de dados.
 
 ## Uso
 
