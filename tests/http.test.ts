@@ -53,6 +53,10 @@ test('first-time setup, state changes, exports and logout work over HTTP', async
   for (const path of ['/', '/style.css', '/editors.js', '/sw.js', '/offline.html']) {
     assert.equal((await fetch(origin + path)).status, 200, path);
   }
+  const plan = await fetch(origin + '/study-plan.json');
+  assert.match(plan.headers.get('content-type') ?? '', /^application\/json/);
+  assert.equal((await plan.json()).weeks.length, 48);
+  assert.equal((await fetch(origin + '/study-plan.js')).status, 200);
 });
 
 test('CSV supports structured values and protects formula-like text', () => {

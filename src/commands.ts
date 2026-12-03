@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Database } from './database.ts';
 import { addDays, weeklyCapacity } from './domain.ts';
+import { ESTIMATED_WEEK_MINUTES, planWeek } from './study-plan.ts';
 
 export const BUCKETS = ['backlog', 'week', 'today', 'focus', 'done'] as const;
 const KINDS = ['study', 'practice', 'project', 'review'] as const;
@@ -13,7 +14,7 @@ type ChecklistItem = { text: string; done: boolean };
 export type Task = {
   id: string; objective_id: string | null; title: string; kind: string; origin: string;
   bucket: Bucket; position: number; planned_day: string | null; minutes: number; deferrals: number;
-  checklist: string; completed_at: string | null; completed_day: string | null; archived: number;
+  checklist: string; completed_at: string | null; completed_day: string | null; archived: number; plan_week: string | null;
 };
 export type Goal = {
   id: string; title: string; kind: typeof GOAL_KINDS[number]; module_id: string | null;
@@ -88,7 +89,7 @@ function taskDay(bucket: Bucket, day: string) {
   return null;
 }
 
-function saveTask(ctx: Context, body: Payload) {
+function saveTask(ctx: Context, body: Payload, linkedWeek: string | null = null) {
   const { db, day } = ctx;
   const existing = body.id ? task(db, body.id) : undefined;
   const title = word(body.title, 120, 'título');
@@ -108,10 +109,22 @@ function saveTask(ctx: Context, body: Payload) {
   if (requested === 'done') throw new RangeError('Crie a tarefa antes de concluí-la.');
   const plannedDay = body.plannedDay ? date(body.plannedDay) : taskDay(requested, day);
   const id = randomUUID();
-  db.run(`INSERT INTO tasks (id,objective_id,title,kind,origin,bucket,position,planned_day,minutes,checklist)
-    VALUES (?,?,?,?,?,?,?,?,?,?)`, id, objectiveId, title, kind, origin, requested, taskPosition(db, requested), plannedDay, minutes, checklist);
-  event(ctx, 'task.created', id, { objectiveId, title, kind, origin, bucket: requested, plannedDay, minutes });
+  db.run(`INSERT INTO tasks (id,objective_id,title,kind,origin,bucket,position,planned_day,minutes,checklist,plan_week)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?)`, id, objectiveId, title, kind, origin, requested,
+    taskPosition(db, requested), plannedDay, minutes, checklist, linkedWeek);
+  event(ctx, 'task.created', id, { objectiveId, title, kind, origin, bucket: requested, plannedDay, minutes, planWeek: linkedWeek });
   return id;
+}
+
+function addPlanWeekTask(ctx: Context, weekId: unknown) {
+  const week = planWeek(weekId);
+  const existing = ctx.db.get<{ id: string }>('SELECT id FROM tasks WHERE plan_week=? AND archived=0', week.id);
+  if (existing) return existing.id;
+  const checklist = [...week.checklist, 'Concluir e documentar o entregável'].map(text => ({ text, done: false }));
+  return saveTask(ctx, {
+    title: week.id + ' · ' + week.title, kind: 'practice', origin: 'trilha',
+    bucket: 'backlog', minutes: ESTIMATED_WEEK_MINUTES, checklist
+  }, week.id);
 }
 
 function orderForMove(db: Database, id: string, bucket: Bucket, before: unknown) {
@@ -199,6 +212,7 @@ export function dispatch(ctx: Context, body: Payload): string {
   const { db } = ctx;
   switch (body.action) {
     case 'task.save': return saveTask(ctx, body);
+    case 'task.plan-week': return addPlanWeekTask(ctx, body.week);
     case 'task.move': return moveTask(ctx, body);
     case 'task.defer': return moveTask(ctx, body, true);
     case 'task.archive': {

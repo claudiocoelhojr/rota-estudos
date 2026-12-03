@@ -17,7 +17,7 @@ test('all six routes render from real data and escape task text', t => {
   const today = view('hoje', state, {});
   assert.ok(today.includes('&lt;img onerror=&quot;fixture&quot;&gt;'));
   assert.ok(!today.includes('<img'));
-  const trail = view('trilha', state, { module: 'py', trailMode: 'map' });
+  const trail = view('trilha', state, { trailSource: 'catalog', module: 'py', trailMode: 'map' });
   assert.ok(trail.includes('dependency-node'));
   assert.ok(trail.includes('Coleções'));
   assert.ok(view('ajustes', state, {}).includes('/api/export.csv'));

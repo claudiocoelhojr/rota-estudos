@@ -6,7 +6,7 @@ import { createEditors, syncGoalFields, taskPayload } from './editors.js';
 const root = document.querySelector('#app');
 const dialog = document.querySelector('#dialog');
 const toast = document.querySelector('#toast');
-const ui = { module: 'prep', trailMode: 'list' };
+const ui = { module: 'prep', trailMode: 'list', trailSource: 'plan', planPanel: 'weeks' };
 let state;
 let setup = false;
 let busy = false;
@@ -68,6 +68,8 @@ function render(focusMain = false) {
   const current = screen();
   const title = NAV.find(([, slug]) => slug === current)[2];
   const oldScroll = root.querySelector('.board-grid')?.scrollLeft ?? 0;
+  const previousWeeks = root.querySelector('.plan-week-list');
+  const previousWeekScroll = previousWeeks?.querySelector('.plan-week-options').scrollTop ?? 0;
   if (!root.querySelector('.layout')) root.innerHTML = shell();
   const nav = root.querySelector('#main-nav');
   if (nav.dataset.current !== current) {
@@ -79,6 +81,10 @@ function render(focusMain = false) {
   main.innerHTML = view(current, state, ui);
   const grid = root.querySelector('.board-grid');
   if (grid) grid.scrollLeft = oldScroll;
+  const weekList = root.querySelector('.plan-week-list');
+  if (weekList?.dataset.phase === previousWeeks?.dataset.phase && weekList) {
+    weekList.querySelector('.plan-week-options').scrollTop = previousWeekScroll;
+  }
   document.title = `${title} — Rota`;
   if (focusMain) {
     main.focus({ preventScroll: true });
@@ -237,6 +243,15 @@ const actions = {
   'confirm-discard': id => save({ action: 'task.archive', id }, 'Tarefa descartada.'),
   module: id => changeView('module', id, 'module'),
   'trail-view': id => changeView('trailMode', id, 'trail-view'),
+  'trail-source': id => changeView('trailSource', id, 'trail-source'),
+  'plan-panel': id => changeView('planPanel', id, 'plan-panel'),
+  'plan-phase': id => changeView('planWeek', id, 'plan-phase'),
+  'plan-week': id => changeView('planWeek', id, 'plan-week'),
+  'milestone-week': id => {
+    ui.planPanel = 'weeks';
+    changeView('planWeek', id, 'plan-week');
+  },
+  'plan-week-task': id => save({ action: 'task.plan-week', week: id }, 'Semana adicionada ao Backlog.'),
   'check-remove': (id, control) => control.closest('.checklist-line').remove(),
   'check-add': editors.addChecklist
 };

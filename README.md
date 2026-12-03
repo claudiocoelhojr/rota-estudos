@@ -31,7 +31,7 @@ Exporte o histórico em JSON ou CSV em **Ajustes**. O JSON inclui os registros c
 | --- | --- |
 | Hoje | Iniciar foco, concluir, adiar ou puxar até duas tarefas do backlog. |
 | Quadro | Arrastar pelo botão de mover. No teclado, usar Enter, as setas e Enter novamente. |
-| Trilha | Ver objetivos e pré-requisitos, abrir materiais e registrar o nivelamento. |
+| Trilha | Navegar pelas 48 semanas e pelos seis marcos do plano. Abra o Catálogo original para consultar os objetivos e nivelamentos anteriores. |
 | Metas | Acompanhar até três metas ativas por quantidade, módulo ou entrega. |
 | Progresso | Ver a atividade por dia e o avanço dos módulos. |
 | Ajustes | Alterar disponibilidade, virada do dia e meta semanal, ou exportar dados. |
@@ -41,6 +41,12 @@ Exporte o histórico em JSON ou CSV em **Ajustes**. O JSON inclui os registros c
 O mapa de calor registra tarefas concluídas. A projeção usa as conclusões recentes e aparece após pelo menos sete dias de histórico com alguma conclusão. O tempo mostrado em Hoje é uma estimativa. A apuração de horas por cronômetro fica para a próxima versão.
 
 Após o primeiro acesso online, o navegador mantém uma cópia para consulta de Hoje. Para atualizar, reconecte ao servidor. O botão **Sair da conta** apaga a cópia daquele navegador.
+
+### Plano de Engenharia de Dados
+
+Em **Trilha → Plano de 48 semanas**, abra uma semana para ver seu problema, checklist, recursos, desafio e alerta. **Adicionar ao Backlog** cria uma tarefa vinculada à semana, com o checklist e uma estimativa inicial de 7 h 30 min, equivalente a cinco sessões de 1 h 30 min. Ajuste o tempo na tarefa conforme sua disponibilidade. Ao mover a tarefa para **Feito**, a semana conta como concluída.
+
+Use **Marcos de projeto** para consultar o entregável e as semanas de apoio de cada marco. As janelas em meses são referências do plano, sem datas automáticas. O conteúdo completo pode ser baixado em JSON pela Trilha. Use dados sintéticos no portfólio e mantenha credenciais, dados e detalhes internos fora do Git.
 
 ## Arquitetura e testes
 

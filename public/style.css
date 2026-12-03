@@ -198,6 +198,35 @@ kbd { display: inline-grid; place-items: center; border: 1px solid var(--line); 
 .subtabs { display: flex; padding: 0 17px; gap: 11px; border-bottom: 1px solid var(--line-light); }
 .subtabs button { min-height: 44px; background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font-size: .86rem; padding: 6px; }
 .subtabs button[aria-pressed="true"] { border-color: #668b4d; color: var(--green-deep); font-weight: 720; }
+.trail-tabs, .plan-tabs { margin-bottom: 14px; padding-left: 0; }
+.plan-pace { display: block; margin-top: 4px; color: var(--muted); }
+.plan-phases, .plan-milestones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.plan-phase { display: grid; align-content: start; gap: 4px; padding: 12px; text-align: start; color: inherit; }
+.plan-phase span { color: var(--muted); font-size: .8rem; }
+.plan-phase[aria-pressed="true"], .plan-phase:hover { border-color: #6f8e66; background: #e8efdf; }
+.study-layout { grid-template-columns: minmax(225px, .65fr) minmax(0, 1.5fr); }
+.plan-week-list { min-width: 0; }
+.plan-week-list header { padding: 13px 12px 8px; }
+.plan-week-list h2, .plan-modules h2, .plan-milestone h2 { font-size: 1.1rem; }
+.plan-week-list header p, .plan-modules dd, .plan-milestone p, .plan-milestone dd { font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.plan-week-options { display: grid; gap: 3px; padding: 7px; max-height: 31rem; overflow: auto; }
+.plan-week-options .module-nav { justify-content: start; min-height: 44px; }
+.plan-week-options .module-nav small { margin-left: auto; text-align: end; }
+.plan-week-code { flex: 0 0 auto; color: var(--muted); font-size: .82rem; font-family: "Cascadia Mono", Consolas, monospace; }
+.study-main { display: grid; gap: 14px; min-width: 0; }
+.study-week, .plan-modules, .plan-milestone { padding: clamp(13px, 2vw, 22px); }
+.study-week > header h2 { font-size: clamp(1.2rem, 2vw, 1.6rem); margin-top: 4px; }
+.study-week > section { margin-top: 15px; border-top: 1px solid var(--line-light); padding-top: 13px; }
+.study-week h3 { font-size: 1rem; margin-bottom: 5px; }
+.study-week section p, .study-week section li { font-size: .92rem; line-height: 1.5; }
+.study-week ul:not(.resource-list) { padding-left: 21px; }
+.study-week .resource-list li { padding-bottom: 8px; }
+.study-week .plan-pitfall { background: var(--background); border: 1px solid var(--line); padding: 11px 13px; border-radius: 8px; }
+.plan-actions { margin-top: 14px; }
+.plan-modules dl, .plan-milestone dl { display: grid; gap: 8px; margin: 12px 0; }
+.plan-modules dt, .plan-milestone dt { font-weight: 700; font-size: .91rem; }
+.plan-milestone { display: grid; align-content: start; gap: 8px; }
+.plan-milestone .dependency-parents { margin-top: 3px; }
 .objectives li { display: grid; grid-template-columns: 53px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 7px 15px; border-bottom: 1px solid var(--line-light); }
 .objective-index { color: var(--muted); font-size: .75rem; font-family: "Cascadia Mono", Consolas, monospace; }
 .module-foot { padding: 11px 17px; color: var(--muted); font-size: .81rem; line-height: 1.44; }
@@ -313,6 +342,9 @@ dialog::backdrop { background: #12291db0; }
   .sidebar-foot { grid-template-columns: auto; }
 }
 @media (max-width: 720px) {
+  .study-layout { grid-template-columns: minmax(0, 1fr); }
+  .plan-week-options { max-height: 13rem; }
+  .plan-milestones { grid-template-columns: minmax(0, 1fr); }
   .today-layout, .settings-layout { grid-template-columns: minmax(0, 1fr); }
   .today-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .shortcut-panel { grid-column: 1 / -1; }
@@ -323,6 +355,7 @@ dialog::backdrop { background: #12291db0; }
   .module-nav { min-width: 136px; }
 }
 @media (max-width: 545px) {
+  .plan-phases { grid-template-columns: minmax(0, 1fr); gap: 5px; }
   .layout { display: block; }
   .sidebar { position: static; flex-direction: row; height: auto; padding: 7px 8px; gap: 6px; border-right: 0; border-bottom: 1px solid var(--line); }
   .sidebar .brand-link { margin: 0 3px 0 0; }

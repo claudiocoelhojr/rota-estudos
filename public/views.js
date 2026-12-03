@@ -2,6 +2,7 @@ import {
   BUCKETS, KINDS, STATUSES, WEEKDAYS, button, contextLabel, dateLabel, empty, escapeHtml as e,
   external, formatMinutes, icon, label, meter, moduleFor, number, objectiveFor, offsetDate, studyTasks
 } from './components.js';
+import { renderStudyPlan, renderTrailTabs } from './study-plan.js';
 
 const GOAL_KIND = { objectives: 'Objetivos concluídos', module: 'Módulo', delivery: 'Entrega' };
 
@@ -131,6 +132,10 @@ function boardCard(state, task) {
 }
 
 export function trailView(state, ui) {
+  if (ui.trailSource !== 'catalog') {
+    return pageHeader('Trilha', 'Plano de Ação de 6 a 12 Meses para Engenheiro de Dados', '<a class="text-link" href="/study-plan.json" download>Baixar JSON do plano</a>')
+      + renderTrailTabs(false) + renderStudyPlan(state, ui);
+  }
   const groups = state.modules.map(module => {
     const items = state.objectives.filter(row => row.module_id === module.id);
     return { ...module, done: items.filter(row => ['done', 'known'].includes(row.status)).length, count: items.length };
@@ -142,6 +147,7 @@ export function trailView(state, ui) {
     class="module-nav${row.id === module.id ? ' is-active' : ''}" aria-pressed="${row.id === module.id}"><span>${e(row.title)}</span><small>${row.done}/${row.count}</small></button>`).join('');
   return pageHeader('Trilha', 'Objetivos, pré-requisitos e materiais para orientar seus estudos.',
     external(state.sources.trilha, 'Abrir Trilha do Arthur'))
+    + renderTrailTabs(true)
     + `<div class="trail-intro panel"><div><strong>${count} de ${state.objectives.length}</strong><span> objetivos concluídos ou já dominados</span></div>
       ${meter(count, state.objectives.length, 'Avanço na trilha')}</div>
     <div class="trail-layout"><aside class="panel module-list" aria-label="Módulos">${menu}</aside>

@@ -1,0 +1,2348 @@
+{
+  "version": 1,
+  "title": "Plano de Ação de 6 a 12 Meses para Engenheiro de Dados",
+  "dailyMinutes": {
+    "min": 90,
+    "max": 120
+  },
+  "phases": [
+    {
+      "id": "A",
+      "title": "Fundamentos sólidos",
+      "months": "Meses 1–3",
+      "description": "Torne consultas e extrações repetíveis antes de automatizar."
+    },
+    {
+      "id": "B",
+      "title": "Pipeline e orquestração",
+      "months": "Meses 3–7",
+      "description": "Empacote o ETL, controle dependências e bloqueie dados inválidos."
+    },
+    {
+      "id": "C",
+      "title": "dbt, cloud e entrega",
+      "months": "Meses 7–12",
+      "description": "Modele para análise, disponibilize dados no S3 e prepare a operação do Data Lake."
+    }
+  ],
+  "modules": [
+    {
+      "id": "A1",
+      "phase": "A",
+      "title": "SQL avançado no SQL Server",
+      "problem": "Organizar consultas complexas, explicar custos e executar alterações reversíveis."
+    },
+    {
+      "id": "A2",
+      "phase": "A",
+      "title": "Python para dados",
+      "problem": "Transformar arquivos e consultas em extrações reproduzíveis."
+    },
+    {
+      "id": "A3",
+      "phase": "A",
+      "title": "Google Sheets API",
+      "problem": "Ler planilhas de forma automatizada e agendar a consolidação."
+    },
+    {
+      "id": "B1",
+      "phase": "B",
+      "title": "Construção de pipelines ETL com Python",
+      "problem": "Separar extração, transformação e carga com logs e reprocessamento seguro."
+    },
+    {
+      "id": "B2",
+      "phase": "B",
+      "title": "Docker",
+      "problem": "Reproduzir o ambiente do ETL e preparar o Airflow."
+    },
+    {
+      "id": "B3",
+      "phase": "B",
+      "title": "Apache Airflow",
+      "problem": "Orquestrar dependências, execuções e alertas com evidência de falha."
+    },
+    {
+      "id": "B4",
+      "phase": "B",
+      "title": "Qualidade de dados",
+      "problem": "Medir qualidade e impedir a publicação de lotes inválidos."
+    },
+    {
+      "id": "C1",
+      "phase": "C",
+      "title": "dbt",
+      "problem": "Transformar, testar e documentar modelos versionados no SQL Server."
+    },
+    {
+      "id": "C2",
+      "phase": "C",
+      "title": "Modelagem dimensional",
+      "problem": "Definir grão, fatos, dimensões e histórico para métricas consistentes."
+    },
+    {
+      "id": "C3",
+      "phase": "C",
+      "title": "AWS para dados",
+      "problem": "Armazenar, catalogar e consultar dados em uma arquitetura com custos controlados."
+    },
+    {
+      "id": "C4",
+      "phase": "C",
+      "title": "Formatos de arquivo",
+      "problem": "Comparar formatos e escolher Parquet para leitura analítica no Athena."
+    }
+  ],
+  "weeks": [
+    {
+      "id": "S01",
+      "phase": "A",
+      "modules": [
+        "A1"
+      ],
+      "title": "Organizar consultas com CTEs",
+      "problem": "Um relatório combina regras de várias fontes e fica difícil conferir em que etapa surgem duplicidades.",
+      "checklist": [
+        "CTEs com WITH",
+        "Granularidade e cardinalidade",
+        "Filtros por etapa",
+        "Verificação de nulos e contagens"
+      ],
+      "resources": [
+        {
+          "name": "SQL Tutorial",
+          "provider": "Mode Analytics / ThoughtSpot",
+          "format": "Curso",
+          "url": "https://www.thoughtspot.com/sql-tutorial",
+          "cost": "Gratuito",
+          "focus": "Faça as lições de subconsultas e CTEs; adapte os exemplos para T-SQL."
+        },
+        {
+          "name": "Referência do Transact-SQL",
+          "provider": "Microsoft Learn",
+          "format": "Documentação",
+          "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-reference",
+          "cost": "Gratuito",
+          "focus": "Consulte WITH common_table_expression e valide o escopo no SQL Server."
+        }
+      ],
+      "challenge": "Versione duas das cinco queries em SQL Server, com dados de teste e contagens esperadas por etapa.",
+      "pitfall": "CTE melhora leitura. Meça o plano para avaliar desempenho."
+    },
+    {
+      "id": "S02",
+      "phase": "A",
+      "modules": [
+        "A1"
+      ],
+      "title": "Comparar períodos e ranquear com janelas",
+      "problem": "A agregação comum elimina linhas que precisam continuar visíveis para comparar eventos e identificar o último registro.",
+      "checklist": [
+        "ROW_NUMBER e RANK",
+        "LAG e LEAD",
+        "SUM OVER e frames ROWS",
+        "PARTITION BY e desempate determinístico"
+      ],
+      "resources": [
+        {
+          "name": "Write queries that use window functions",
+          "provider": "Microsoft Learn",
+          "format": "Curso",
+          "url": "https://learn.microsoft.com/en-us/training/modules/write-queries-that-use-window-functions/",
+          "cost": "Gratuito",
+          "focus": "Faça OVER e as lições de ranking, agregação e deslocamento."
+        },
+        {
+          "name": "SQL Tutorial",
+          "provider": "Mode Analytics / ThoughtSpot",
+          "format": "Curso",
+          "url": "https://www.thoughtspot.com/sql-tutorial",
+          "cost": "Gratuito",
+          "focus": "Refaça os exercícios de SQL Window Functions."
+        },
+        {
+          "name": "Window Functions",
+          "provider": "LearnSQL.com",
+          "format": "Curso",
+          "url": "https://learnsql.com/course/window-functions/",
+          "cost": "Pago",
+          "focus": "Alternativa paga para praticar ranking e janelas cumulativas."
+        }
+      ],
+      "challenge": "Complete cinco queries: consolidação em CTE, deduplicação, ranking, comparação de períodos e acumulado. Inclua empates e datas faltantes.",
+      "pitfall": "Sem uma ordem de desempate, a escolha da primeira linha pode variar."
+    },
+    {
+      "id": "S03",
+      "phase": "A",
+      "modules": [
+        "A1"
+      ],
+      "title": "Diagnosticar planos e índices no SQL Server",
+      "problem": "Uma consulta lenta lê muito mais páginas do que precisa. O plano mostra onde investigar a diferença entre estimativa e execução.",
+      "checklist": [
+        "Plano estimado e real",
+        "Clustered vs nonclustered",
+        "Seek, scan e lookup",
+        "SET STATISTICS IO/TIME"
+      ],
+      "resources": [
+        {
+          "name": "Execution Plan Overview",
+          "provider": "Microsoft Learn",
+          "format": "Documentação",
+          "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/execution-plans",
+          "cost": "Gratuito",
+          "focus": "Compare o plano estimado com o real e examine cardinalidades."
+        },
+        {
+          "name": "Clustered and Nonclustered Indexes",
+          "provider": "Microsoft Learn",
+          "format": "Documentação",
+          "url": "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described",
+          "cost": "Gratuito",
+          "focus": "Leia a diferença entre os tipos de índice e o custo de manutenção."
+        },
+        {
+          "name": "How to Think Like the SQL Server Engine",
+          "provider": "Brent Ozar",
+          "format": "Vídeo",
+          "url": "https://www.youtube.com/watch?v=2VBQP-LEESE",
+          "cost": "Gratuito",
+          "focus": "Assista ao trecho sobre páginas, índices e como o otimizador lê os dados."
+        }
+      ],
+      "challenge": "Capture baseline de uma query lenta em laboratório, com plano, leituras, tempo e hipótese de causa.",
+      "pitfall": "Reproduza com base sintética e volume representativo. Evite adicionar índices sem medir leituras e impacto na escrita."
+    },
+    {
+      "id": "S04",
+      "phase": "A",
+      "modules": [
+        "A1"
+      ],
+      "title": "Otimizar T-SQL e validar transações",
+      "problem": "Filtros com conversões podem aumentar leituras, e uma correção em lote precisa ser verificável antes de confirmar a alteração.",
+      "checklist": [
+        "DATEDIFF e DATEADD",
+        "CHARINDEX e SUBSTRING",
+        "CAST e TRY_CAST",
+        "BEGIN TRAN, COMMIT e ROLLBACK",
+        "Reescrita de filtros e benchmark"
+      ],
+      "resources": [
+        {
+          "name": "Referência do Transact-SQL",
+          "provider": "Microsoft Learn",
+          "format": "Documentação",
+          "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-reference",
+          "cost": "Gratuito",
+          "focus": "Consulte as funções do checklist e teste valores inválidos com TRY_CAST."
+        },
+        {
+          "name": "Transactions (Transact-SQL)",
+          "provider": "Microsoft Learn",
+          "format": "Documentação",
+          "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/transactions-transact-sql",
+          "cost": "Gratuito",
+          "focus": "Pratique COMMIT e ROLLBACK numa tabela de laboratório."
+        },
+        {
+          "name": "SQL Server First Responder Kit",
+          "provider": "Brent Ozar Unlimited",
+          "format": "Leitura e vídeos",
+          "url": "https://www.brentozar.com/Responder/",
+          "cost": "Gratuito",
+          "focus": "Assista à introdução de sp_Blitz e sp_BlitzIndex. Use apenas instância de treino com permissão."
+        },
+        {
+          "name": "How to Think Like the SQL Server Engine",
+          "provider": "Brent Ozar",
+          "format": "Vídeo",
+          "url": "https://www.youtube.com/watch?v=2VBQP-LEESE",
+          "cost": "Gratuito",
+          "focus": "Compare a explicação de buscas e leituras do índice com seu benchmark."
+        }
+      ],
+      "challenge": "Entregue uma query lenta otimizada com plano, IO e tempo antes/depois e evidência de equivalência dos resultados.",
+      "pitfall": "Conferir o total de linhas é insuficiente. Compare chaves, valores e efeitos do rollback."
+    },
+    {
+      "id": "S05",
+      "phase": "A",
+      "modules": [
+        "A2"
+      ],
+      "title": "Ler Excel e tratar casos previsíveis",
+      "problem": "Um relatório manual quebra quando uma planilha muda de tipo, contém data inválida ou chega sem uma aba.",
+      "checklist": [
+        "Listas e dicionários",
+        "List comprehensions",
+        "try/except",
+        "pandas.read_excel e read_csv",
+        "openpyxl e validação de colunas"
+      ],
+      "resources": [
+        {
+          "name": "CS50’s Introduction to Programming with Python",
+          "provider": "Harvard / CS50",
+          "format": "Curso e vídeos",
+          "url": "https://cs50.harvard.edu/python/",
+          "cost": "Gratuito",
+          "focus": "Assista às aulas de Exceptions e File I/O e refaça um exercício."
+        },
+        {
+          "name": "pandas User Guide",
+          "provider": "pandas",
+          "format": "Documentação",
+          "url": "https://pandas.pydata.org/docs/user_guide/index.html",
+          "cost": "Gratuito",
+          "focus": "Leia IO tools para Excel e CSV, com dtype e datas."
+        },
+        {
+          "name": "openpyxl Tutorial",
+          "provider": "openpyxl",
+          "format": "Documentação",
+          "url": "https://openpyxl.readthedocs.io/en/stable/tutorial.html",
+          "cost": "Gratuito",
+          "focus": "Carregue uma planilha de exemplo e verifique abas e células."
+        }
+      ],
+      "challenge": "Crie script que lê dois arquivos Excel de exemplo, valida colunas obrigatórias e produz uma tabela normalizada.",
+      "pitfall": "Trate erros esperados com mensagens claras. Preserve o arquivo bruto para reproduzir falhas."
+    },
+    {
+      "id": "S06",
+      "phase": "A",
+      "modules": [
+        "A2"
+      ],
+      "title": "Consolidar e gerar relatório CSV",
+      "problem": "Arquivos com colunas semelhantes produzem totais incorretos quando nulos, tipos e cardinalidade passam sem validação.",
+      "checklist": [
+        "pandas.merge com validate",
+        "groupby e agregação",
+        "apply e opções vetorizadas",
+        "dropna e fillna",
+        "to_csv e checagem de totais"
+      ],
+      "resources": [
+        {
+          "name": "Pandas",
+          "provider": "Kaggle Learn",
+          "format": "Curso prático",
+          "url": "https://www.kaggle.com/learn/pandas",
+          "cost": "Gratuito",
+          "focus": "Faça Grouping and Sorting, Data Types and Missing Values e Renaming and Combining."
+        },
+        {
+          "name": "pandas User Guide",
+          "provider": "pandas",
+          "format": "Documentação",
+          "url": "https://pandas.pydata.org/docs/user_guide/index.html",
+          "cost": "Gratuito",
+          "focus": "Pratique merge, groupby, dados faltantes e escrita CSV."
+        }
+      ],
+      "challenge": "Entregue o script Excel → CSV com teste de duplicidade na dimensão e totais conciliados com uma amostra.",
+      "pitfall": "Preencha um nulo só depois de definir o significado de ausente versus zero."
+    },
+    {
+      "id": "S07",
+      "phase": "A",
+      "modules": [
+        "A2"
+      ],
+      "title": "Conectar Python ao SQL Server",
+      "problem": "Copiar dados manualmente do banco torna a extração dependente de um operador e dificulta repetir um corte de datas.",
+      "checklist": [
+        "Driver ODBC do SQL Server",
+        "pyodbc.connect e fechamento da conexão",
+        "SELECT parametrizado",
+        "Conta de leitura no laboratório",
+        "Inventário de fontes e responsáveis"
+      ],
+      "resources": [
+        {
+          "name": "Getting started with pyodbc",
+          "provider": "Projeto pyodbc",
+          "format": "Documentação",
+          "url": "https://github.com/mkleehammer/pyodbc/wiki/Getting-started",
+          "cost": "Gratuito",
+          "focus": "Execute um SELECT com parâmetros e feche a conexão após a leitura."
+        },
+        {
+          "name": "Microsoft SQL Server dialect",
+          "provider": "SQLAlchemy",
+          "format": "Documentação",
+          "url": "https://docs.sqlalchemy.org/en/20/dialects/mssql.html",
+          "cost": "Gratuito",
+          "focus": "Confira o dialeto mssql+pyodbc e os pré-requisitos de driver."
+        },
+        {
+          "name": "Introduction to Python SQL Libraries",
+          "provider": "Real Python",
+          "format": "Artigo prático",
+          "url": "https://realpython.com/python-sql-libraries/",
+          "cost": "Gratuito",
+          "focus": "Compare abertura, uso e fechamento de conexões nos exemplos. Para SQL Server, siga as referências de pyodbc e SQLAlchemy."
+        },
+        {
+          "name": "SQLAlchemy Unified Tutorial",
+          "provider": "SQLAlchemy",
+          "format": "Tutorial prático",
+          "url": "https://docs.sqlalchemy.org/en/20/tutorial/index.html",
+          "cost": "Gratuito",
+          "focus": "Faça Working with Engines and Connections e pratique consultas com parâmetros."
+        }
+      ],
+      "challenge": "Crie uma extração parametrizada de um SQL Server de treino e um inventário de fontes de exemplo com dono, frequência e grão.",
+      "pitfall": "Mantenha senha e nomes internos em configuração local. Use dados sintéticos no repositório de estudo."
+    },
+    {
+      "id": "S08",
+      "phase": "A",
+      "modules": [
+        "A2"
+      ],
+      "title": "Automatizar extração com SQLAlchemy",
+      "problem": "Uma extração precisa funcionar em outras máquinas e produzir o mesmo resultado com o mesmo intervalo.",
+      "checklist": [
+        "create_engine e URL.create",
+        "pandas.read_sql_query",
+        "dotenv e .env.example",
+        "Intervalo com limite final exclusivo",
+        "Saída verificável e log de execução"
+      ],
+      "resources": [
+        {
+          "name": "Microsoft SQL Server dialect",
+          "provider": "SQLAlchemy",
+          "format": "Documentação",
+          "url": "https://docs.sqlalchemy.org/en/20/dialects/mssql.html",
+          "cost": "Gratuito",
+          "focus": "Siga a seção de conexões PyODBC e construção do URL."
+        },
+        {
+          "name": "python-dotenv",
+          "provider": "python-dotenv",
+          "format": "Documentação",
+          "url": "https://bbc2.github.io/python-dotenv/",
+          "cost": "Gratuito",
+          "focus": "Carregue configuração sem sobrescrever segredos do ambiente."
+        },
+        {
+          "name": "pandas User Guide",
+          "provider": "pandas",
+          "format": "Documentação",
+          "url": "https://pandas.pydata.org/docs/user_guide/index.html",
+          "cost": "Gratuito",
+          "focus": "Consulte leitura SQL e exportação consistente de dados."
+        },
+        {
+          "name": "SQLAlchemy Unified Tutorial",
+          "provider": "SQLAlchemy",
+          "format": "Tutorial prático",
+          "url": "https://docs.sqlalchemy.org/en/20/tutorial/index.html",
+          "cost": "Gratuito",
+          "focus": "Faça Establishing Connectivity e use o dialeto SQL Server para adaptar o exemplo."
+        }
+      ],
+      "challenge": "Entregue CLI de extração por intervalo do SQL Server, com SQL parametrizado, CSV sintético e README para executar.",
+      "pitfall": "Não use interpolação de valores em SQL. Passe parâmetros ao driver e feche recursos."
+    },
+    {
+      "id": "S09",
+      "phase": "A",
+      "modules": [
+        "A2",
+        "A3"
+      ],
+      "title": "Versionar a automação e conectar ao Sheets",
+      "problem": "Uma planilha compartilhada precisa ser lida sem edição manual e com acesso restrito à planilha de treino.",
+      "checklist": [
+        "Git commit, branch, push e pull",
+        "Google Cloud Console e Sheets API",
+        "Service Account e permissões",
+        "JSON de credenciais fora do Git",
+        "gspread com escopos de leitura"
+      ],
+      "resources": [
+        {
+          "name": "Pro Git",
+          "provider": "Git / Scott Chacon e Ben Straub",
+          "format": "Livro",
+          "url": "https://git-scm.com/book/pt-br/v2",
+          "cost": "Gratuito",
+          "focus": "Leia os capítulos de operações básicas, remotos e branches."
+        },
+        {
+          "name": "Authentication",
+          "provider": "gspread",
+          "format": "Documentação",
+          "url": "https://docs.gspread.org/en/latest/oauth2.html",
+          "cost": "Gratuito",
+          "focus": "Siga Service Account, com credenciais no ambiente local."
+        },
+        {
+          "name": "Service accounts overview",
+          "provider": "Google Cloud",
+          "format": "Documentação",
+          "url": "https://docs.cloud.google.com/iam/docs/service-account-overview",
+          "cost": "Gratuito",
+          "focus": "Leia a finalidade de contas de serviço e gerencie permissões no projeto de teste."
+        },
+        {
+          "name": "Learning Git and GitHub",
+          "provider": "GitHub Skills",
+          "format": "Curso prático",
+          "url": "https://skills.github.com/",
+          "cost": "Gratuito",
+          "focus": "Faça Introduction to GitHub e pratique branch e commit com um repositório de treino."
+        },
+        {
+          "name": "DIO | Resumos Git e GitHub",
+          "provider": "Dalila Santana / DIO",
+          "format": "Artigo prático",
+          "url": "https://www.dio.me/articles/dio-resumos-git-e-github",
+          "cost": "Gratuito",
+          "focus": "Revise os comandos de branch, push e pull com o material em português."
+        }
+      ],
+      "challenge": "Entregue um script que lê e valida uma planilha sintética de laboratório e documenta a configuração sem credenciais.",
+      "pitfall": "O JSON da conta de serviço é um segredo. Prefira credenciais temporárias quando o ambiente permitir."
+    },
+    {
+      "id": "S10",
+      "phase": "A",
+      "modules": [
+        "A3"
+      ],
+      "title": "Consolidar Sheets e SQL Server em rotina agendada",
+      "problem": "Fontes separadas têm datas e chaves inconsistentes. A rotina deve reconciliar registros e repetir o mesmo resultado diariamente.",
+      "checklist": [
+        "gspread get_all_records",
+        "Normalização de chaves e datas",
+        "Consolidação Excel/Sheets + SQL Server",
+        "Task Scheduler ou cron",
+        "Log e retorno de erro"
+      ],
+      "resources": [
+        {
+          "name": "User Guide",
+          "provider": "gspread",
+          "format": "Documentação",
+          "url": "https://docs.gspread.org/en/latest/user-guide.html",
+          "cost": "Gratuito",
+          "focus": "Leia a recuperação de registros e o uso de chamadas em lote."
+        },
+        {
+          "name": "schtasks create",
+          "provider": "Microsoft Learn",
+          "format": "Documentação",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create",
+          "cost": "Gratuito",
+          "focus": "Confira criação de tarefa, argumentos e diretório de execução no Windows."
+        },
+        {
+          "name": "crontab(5)",
+          "provider": "Linux man-pages",
+          "format": "Documentação",
+          "url": "https://man7.org/linux/man-pages/man5/crontab.5.html",
+          "cost": "Gratuito",
+          "focus": "Alternativa Linux: consulte formato, usuário e ambiente do crontab."
+        },
+        {
+          "name": "Google Sheets developer video library",
+          "provider": "Google for Developers",
+          "format": "Vídeos",
+          "url": "https://developers.google.com/workspace/sheets/api/videos",
+          "cost": "Gratuito",
+          "focus": "Assista à demonstração de integração entre SQL e Sheets e compare com sua consolidação."
+        }
+      ],
+      "challenge": "Entregue pipeline consolidando Sheets e SQL Server com agendamento local e duas execuções verificadas.",
+      "pitfall": "O ambiente do agendador pode ser diferente do terminal. Use caminhos previsíveis e teste uma execução manual nele."
+    },
+    {
+      "id": "S11",
+      "phase": "B",
+      "modules": [
+        "B1"
+      ],
+      "title": "Separar extração, transformação e carga",
+      "problem": "Quando todas as etapas estão juntas, fica difícil isolar falhas e refazer só o lote necessário.",
+      "checklist": [
+        "Extração SQL Server e planilhas",
+        "Limpeza, tipagem e nulos",
+        "Carga CSV, Parquet e tabela analítica",
+        "Contrato de dados e grão",
+        "Funções com entradas e saídas claras"
+      ],
+      "resources": [
+        {
+          "name": "Data Engineering Zoomcamp",
+          "provider": "DataTalks.Club",
+          "format": "Curso e vídeos",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "cost": "Gratuito",
+          "focus": "Veja a introdução a pipelines e a separação de etapas no módulo de orquestração."
+        },
+        {
+          "name": "pandas User Guide",
+          "provider": "pandas",
+          "format": "Documentação",
+          "url": "https://pandas.pydata.org/docs/user_guide/index.html",
+          "cost": "Gratuito",
+          "focus": "Revise IO tools e missing data."
+        },
+        {
+          "name": "Data Pipelines Pocket Reference",
+          "provider": "James Densmore / O’Reilly",
+          "format": "Livro",
+          "url": "https://www.oreilly.com/library/view/data-pipelines-pocket/9781492087823/",
+          "cost": "Pago",
+          "focus": "Alternativa paga: leia os capítulos sobre ingestão e transformação."
+        }
+      ],
+      "challenge": "Crie um ETL local em três funções com dados sintéticos, esquema definido e saída validada.",
+      "pitfall": "Separe a lógica de negócio da conexão com a fonte para conseguir testar com fixtures."
+    },
+    {
+      "id": "S12",
+      "phase": "B",
+      "modules": [
+        "B1"
+      ],
+      "title": "Reexecutar lotes com idempotência e logs",
+      "problem": "Uma falha no meio da carga pode duplicar dados, esconder registros incompletos ou deixar o diagnóstico sem evidência.",
+      "checklist": [
+        "Idempotência e chave do lote",
+        "Transação ou escrita atômica",
+        "logging e identificador de execução",
+        "Tratamento de erro e retorno distinto de zero",
+        "Teste de falha e reprocessamento"
+      ],
+      "resources": [
+        {
+          "name": "Logging facility for Python",
+          "provider": "Python Software Foundation",
+          "format": "Documentação",
+          "url": "https://docs.python.org/3/library/logging.html",
+          "cost": "Gratuito",
+          "focus": "Use níveis, logger por módulo e rastreamento de exceção."
+        },
+        {
+          "name": "Get Started with pytest",
+          "provider": "pytest",
+          "format": "Documentação",
+          "url": "https://docs.pytest.org/en/stable/getting-started.html",
+          "cost": "Gratuito",
+          "focus": "Escreva dois testes: reexecução e falha de entrada."
+        },
+        {
+          "name": "Data Engineering Zoomcamp",
+          "provider": "DataTalks.Club",
+          "format": "Curso e vídeos",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "cost": "Gratuito",
+          "focus": "Veja o projeto final para critérios de reprodução e documentação."
+        }
+      ],
+      "challenge": "Entregue ETL com logs, tratamento de erro, teste de falha e duas execuções com a mesma saída.",
+      "pitfall": "Uma nova tentativa só é segura se o destino convergir ao mesmo estado."
+    },
+    {
+      "id": "S13",
+      "phase": "B",
+      "modules": [
+        "B2"
+      ],
+      "title": "Empacotar o ETL em um contêiner",
+      "problem": "O ETL funciona no seu computador, mas depende de versões de Python e bibliotecas que podem mudar em outro ambiente.",
+      "checklist": [
+        "Imagem vs contêiner",
+        "Dockerfile e contexto",
+        "docker build e docker run",
+        "docker ps, logs e exec",
+        "docker stop, rm e .dockerignore"
+      ],
+      "resources": [
+        {
+          "name": "Docker Tutorial for Beginners",
+          "provider": "TechWorld with Nana",
+          "format": "Vídeo e guia",
+          "url": "https://www.techworld-with-nana.com/guides/docker-tutorial",
+          "cost": "Gratuito",
+          "focus": "Assista aos trechos de imagens, comandos e Dockerfile."
+        },
+        {
+          "name": "Get started with Docker containers",
+          "provider": "Docker Learn",
+          "format": "Curso prático",
+          "url": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/",
+          "cost": "Gratuito",
+          "focus": "Faça os exercícios de construção e execução da imagem."
+        },
+        {
+          "name": "Play with Docker Classroom",
+          "provider": "Docker / Play with Docker",
+          "format": "Laboratório",
+          "url": "https://training.play-with-docker.com/",
+          "cost": "Gratuito",
+          "focus": "Use as instruções de primeiro contêiner no laboratório ou reproduza localmente."
+        }
+      ],
+      "challenge": "Entregue o Dockerfile do ETL e evidência de execução a partir de uma máquina limpa ou de uma imagem recém-construída.",
+      "pitfall": "Exclua credenciais do contexto de build. Use versões explícitas e injete configuração na execução."
+    },
+    {
+      "id": "S14",
+      "phase": "B",
+      "modules": [
+        "B2"
+      ],
+      "title": "Subir Airflow com Docker Compose",
+      "problem": "A orquestração depende de vários serviços e de persistência para sobreviver a reinicializações.",
+      "checklist": [
+        "compose.yaml e serviços",
+        "Volumes e bind mounts",
+        "docker compose up, ps e logs",
+        "Inicialização do banco de metadados do Airflow",
+        "Montagem de DAGs e UI"
+      ],
+      "resources": [
+        {
+          "name": "Running Airflow in Docker",
+          "provider": "Apache Airflow",
+          "format": "Documentação",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html",
+          "cost": "Gratuito",
+          "focus": "Use o Compose oficial da versão instalada, Airflow init e acesso à UI."
+        },
+        {
+          "name": "Docker volumes",
+          "provider": "Docker Docs",
+          "format": "Documentação",
+          "url": "https://docs.docker.com/engine/storage/volumes/",
+          "cost": "Gratuito",
+          "focus": "Compare volumes nomeados e bind mount de código."
+        },
+        {
+          "name": "Docker Tutorial for Beginners",
+          "provider": "TechWorld with Nana",
+          "format": "Vídeo e guia",
+          "url": "https://www.techworld-with-nana.com/guides/docker-tutorial",
+          "cost": "Gratuito",
+          "focus": "Assista ao trecho de Docker Compose e volumes."
+        }
+      ],
+      "challenge": "Entregue Airflow local via Docker Compose, com DAG de teste aparecendo e dados persistindo após reiniciar.",
+      "pitfall": "O Compose de exemplo serve ao laboratório. Credenciais e operação exigem revisão antes de uso em produção."
+    },
+    {
+      "id": "S15",
+      "phase": "B",
+      "modules": [
+        "B3"
+      ],
+      "title": "Desenhar o primeiro DAG do ETL",
+      "problem": "O ETL precisa de ordem explícita para que a carga só rode após extração e transformação bem-sucedidas.",
+      "checklist": [
+        "DAGs e dependências",
+        "PythonOperator e BashOperator",
+        "TaskFlow como referência",
+        "Configuração de retries",
+        "Teste local e UI"
+      ],
+      "resources": [
+        {
+          "name": "Airflow Core Concepts",
+          "provider": "Apache Airflow",
+          "format": "Documentação",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/",
+          "cost": "Gratuito",
+          "focus": "Leia DAGs, Tasks e Operators e reproduza um exemplo."
+        },
+        {
+          "name": "Airflow 101 · preparação para Fundamentals",
+          "provider": "Astronomer Academy",
+          "format": "Curso",
+          "url": "https://academy.astronomer.io/path/airflow-101",
+          "cost": "Gratuito",
+          "focus": "Assista às aulas introdutórias sobre ciclo de vida e dependências. A academia pode exigir cadastro."
+        },
+        {
+          "name": "Apache Airflow Fundamentals Study Guide",
+          "provider": "Astronomer",
+          "format": "Guia",
+          "url": "https://www.astronomer.io/uploads/Apache-Airflow-Fundamentals-Study-Guide.pdf",
+          "cost": "Gratuito",
+          "focus": "Use o PDF oficial para revisar DAGs e operadores se a Academia exigir acesso."
+        }
+      ],
+      "challenge": "Modele o DAG com extrair → validar → transformar → carregar e valide importação e logs no ambiente local.",
+      "pitfall": "Evite conexão a bancos, rede ou arquivos pesados no momento de importar o arquivo do DAG."
+    },
+    {
+      "id": "S16",
+      "phase": "B",
+      "modules": [
+        "B3"
+      ],
+      "title": "Agendar e executar o DAG de ponta a ponta",
+      "problem": "É preciso reprocessar um intervalo escolhido sem misturar dados de hoje com lotes anteriores.",
+      "checklist": [
+        "Operators Python e Bash",
+        "SQLOperator com SQLExecuteQueryOperator",
+        "Syntax cron e data interval",
+        "catchup e execução manual",
+        "UI, logs e falha de etapa"
+      ],
+      "resources": [
+        {
+          "name": "Airflow Core Concepts",
+          "provider": "Apache Airflow",
+          "format": "Documentação",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/",
+          "cost": "Gratuito",
+          "focus": "Leia sobre DAG Runs, intervalos de dados, estados e agendamento."
+        },
+        {
+          "name": "SQL Operators",
+          "provider": "Apache Airflow / Common SQL Provider",
+          "format": "Documentação",
+          "url": "https://airflow.apache.org/docs/apache-airflow-providers-common-sql/stable/operators.html",
+          "cost": "Gratuito",
+          "focus": "Configure SQLExecuteQueryOperator com a conexão de laboratório."
+        },
+        {
+          "name": "Airflow 101 · preparação para Fundamentals",
+          "provider": "Astronomer Academy",
+          "format": "Curso",
+          "url": "https://academy.astronomer.io/path/airflow-101",
+          "cost": "Gratuito",
+          "focus": "Pratique execução manual e interpretação de logs. A academia pode exigir cadastro."
+        }
+      ],
+      "challenge": "Entregue o primeiro DAG executando o ETL do SQL Server à tabela analítica, com log de execução e reprocessamento documentado.",
+      "pitfall": "Baseie a extração no intervalo do DAG. datetime.now() muda o recorte quando o lote é reexecutado."
+    },
+    {
+      "id": "S17",
+      "phase": "B",
+      "modules": [
+        "B3"
+      ],
+      "title": "Adicionar Connections e XComs",
+      "problem": "Etapas precisam compartilhar referências ao mesmo lote sem espalhar senhas ou cargas volumosas pelo orquestrador.",
+      "checklist": [
+        "Connections e provedores",
+        "conn_id e segredos locais",
+        "XCom para metadados",
+        "Arquivos/tabelas para dados",
+        "Retries e falha induzida no laboratório"
+      ],
+      "resources": [
+        {
+          "name": "Airflow Core Concepts",
+          "provider": "Apache Airflow",
+          "format": "Documentação",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/",
+          "cost": "Gratuito",
+          "focus": "Leia Connections, XComs e o fluxo de estados das tarefas."
+        },
+        {
+          "name": "SQL Operators",
+          "provider": "Apache Airflow / Common SQL Provider",
+          "format": "Documentação",
+          "url": "https://airflow.apache.org/docs/apache-airflow-providers-common-sql/stable/operators.html",
+          "cost": "Gratuito",
+          "focus": "Use conn_id e parâmetros de SQL em um ambiente de teste."
+        },
+        {
+          "name": "Apache Airflow: The Hands-On Guide",
+          "provider": "Marc Lamberti / Udemy",
+          "format": "Curso",
+          "url": "https://www.udemy.com/course/the-ultimate-hands-on-course-to-master-apache-airflow/",
+          "cost": "Pago",
+          "focus": "Alternativa paga: compare o módulo de Connections e comunicação entre tarefas com a versão instalada."
+        }
+      ],
+      "challenge": "Refatore o DAG para usar Connections e passar apenas caminho, contagem e identificador do lote entre tarefas.",
+      "pitfall": "Use XCom para mensagens pequenas. Armazene datasets no destino apropriado."
+    },
+    {
+      "id": "S18",
+      "phase": "B",
+      "modules": [
+        "B3"
+      ],
+      "title": "Alertar sobre falhas do pipeline",
+      "problem": "A pessoa que opera o pipeline precisa receber contexto suficiente para diagnosticar falhas antes de afetar o relatório.",
+      "checklist": [
+        "Callbacks ou notifiers",
+        "SMTP via Connection",
+        "Retentativas e alerta final",
+        "Conteúdo do alerta e link para logs",
+        "Slack como alternativa de laboratório"
+      ],
+      "resources": [
+        {
+          "name": "SMTP Provider",
+          "provider": "Apache Airflow",
+          "format": "Documentação",
+          "url": "https://airflow.apache.org/docs/apache-airflow-providers-smtp/stable/index.html",
+          "cost": "Gratuito",
+          "focus": "Configure um notifier em SMTP de teste. Verifique a compatibilidade do provider."
+        },
+        {
+          "name": "Airflow Core Concepts",
+          "provider": "Apache Airflow",
+          "format": "Documentação",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/",
+          "cost": "Gratuito",
+          "focus": "Revise retries, estados e falhas antes de criar notificação."
+        },
+        {
+          "name": "Airflow 101 · preparação para Fundamentals",
+          "provider": "Astronomer Academy",
+          "format": "Curso",
+          "url": "https://academy.astronomer.io/path/airflow-101",
+          "cost": "Gratuito",
+          "focus": "Consulte as lições de operação e inspecione a execução na UI. A academia pode exigir cadastro."
+        }
+      ],
+      "challenge": "Provoque uma falha em um lote sintético, confirme a notificação num SMTP local de teste e registre a evidência.",
+      "pitfall": "Inclua DAG, tarefa e horário. Deixe dados pessoais, credenciais e payload de produção fora do evento."
+    },
+    {
+      "id": "S19",
+      "phase": "B",
+      "modules": [
+        "B4"
+      ],
+      "title": "Fazer profiling e definir critérios de qualidade",
+      "problem": "Uma carga pode terminar com sucesso técnico e ainda conter chaves duplicadas, datas inválidas ou valores fora do domínio.",
+      "checklist": [
+        "Perfil de nulos, outliers e distribuição",
+        "Contagens e duplicidades",
+        "Validade de datas e intervalos",
+        "Great Expectations Data Source, Asset e Suite",
+        "Definição de critérios para falhar"
+      ],
+      "resources": [
+        {
+          "name": "Try GX Core",
+          "provider": "Great Expectations",
+          "format": "Documentação e laboratório",
+          "url": "https://docs.greatexpectations.io/docs/core/introduction/try_gx/",
+          "cost": "Gratuito",
+          "focus": "Execute o laboratório e adapte expectativas para uma amostra local."
+        },
+        {
+          "name": "Pandas",
+          "provider": "Kaggle Learn",
+          "format": "Curso prático",
+          "url": "https://www.kaggle.com/learn/pandas",
+          "cost": "Gratuito",
+          "focus": "Revise a lição Data Types and Missing Values antes de definir regras."
+        },
+        {
+          "name": "Data Quality",
+          "provider": "Towards Data Science",
+          "format": "Índice de artigos",
+          "url": "https://towardsdatascience.com/tag/data-quality/",
+          "cost": "Gratuito",
+          "focus": "Selecione artigos abertos sobre completude, validade e unicidade. Alguns textos do portal exigem assinatura."
+        }
+      ],
+      "challenge": "Entregue relatório de profiling e suite com quatro testes. Inclua exemplos aprovados e reprovados.",
+      "pitfall": "Outlier pode ser um caso válido. Investigue com o contexto antes de remover ou corrigir."
+    },
+    {
+      "id": "S20",
+      "phase": "B",
+      "modules": [
+        "B4"
+      ],
+      "title": "Bloquear cargas inválidas com um Checkpoint",
+      "problem": "Sem uma trava explícita, um lote ruim pode sobrescrever dados analíticos e afetar os indicadores.",
+      "checklist": [
+        "Checkpoint e Validation Results",
+        "Validação como tarefa no DAG",
+        "Separação entre staging e publicação",
+        "Quarentena e reprocessamento",
+        "Teste de regressão do caminho de falha"
+      ],
+      "resources": [
+        {
+          "name": "Run a Checkpoint",
+          "provider": "Great Expectations",
+          "format": "Documentação",
+          "url": "https://docs.greatexpectations.io/docs/core/trigger_actions_based_on_results/run_a_checkpoint/",
+          "cost": "Gratuito",
+          "focus": "Rode um Checkpoint e leia os resultados retornados."
+        },
+        {
+          "name": "GX Airflow provider",
+          "provider": "Great Expectations / Astronomer",
+          "format": "Artigo prático",
+          "url": "https://greatexpectations.io/blog/gx-airflow-provider-now-available-gx-core-1_3_9/",
+          "cost": "Gratuito",
+          "focus": "Use o exemplo de integração GX Core com Airflow, respeitando as versões."
+        }
+      ],
+      "challenge": "Integre validações ao DAG e mostre que o lote inválido falha antes da publicação. Rode novamente com um lote corrigido.",
+      "pitfall": "Teste a trava com um lote ruim. Uma validação que só gera aviso não impede publicação."
+    },
+    {
+      "id": "S21",
+      "phase": "C",
+      "modules": [
+        "C2"
+      ],
+      "title": "Definir o grão de fatos e dimensões",
+      "problem": "Indicadores divergem quando a mesma métrica conta linhas em níveis diferentes, como registro e item de registro.",
+      "checklist": [
+        "OLTP vs OLAP",
+        "Processo de negócio e granularidade",
+        "Medidas aditivas",
+        "Dimensões descritivas e chaves",
+        "Diagrama Star Schema"
+      ],
+      "resources": [
+        {
+          "name": "Dimensional Modeling Techniques",
+          "provider": "Kimball Group",
+          "format": "Artigos",
+          "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/",
+          "cost": "Gratuito",
+          "focus": "Leia Four-Step Dimensional Design Process, Grain e Fact Tables."
+        },
+        {
+          "name": "Data Engineering Zoomcamp",
+          "provider": "DataTalks.Club",
+          "format": "Curso e vídeos",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "cost": "Gratuito",
+          "focus": "Veja modelagem no módulo Analytics Engineering."
+        }
+      ],
+      "challenge": "Modele um processo real em termos genéricos, usando dados sintéticos. Desenhe uma estrela e defina o grão de cada fato.",
+      "pitfall": "Declare o grão antes de escolher as medidas. Misturar grãos leva a dupla contagem."
+    },
+    {
+      "id": "S22",
+      "phase": "C",
+      "modules": [
+        "C2"
+      ],
+      "title": "Modelar histórico dimensional com SCD Tipo 2",
+      "problem": "Mudanças de equipe, base ou classificação precisam aparecer conforme a data do evento para preservar relatórios históricos.",
+      "checklist": [
+        "Chave natural e substituta",
+        "SCD Tipo 1 vs Tipo 2",
+        "Vigência e versão atual",
+        "Dimensão data",
+        "Teste de junção temporal"
+      ],
+      "resources": [
+        {
+          "name": "Dimensional Modeling Techniques",
+          "provider": "Kimball Group",
+          "format": "Artigos",
+          "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/",
+          "cost": "Gratuito",
+          "focus": "Leia Slowly Changing Dimensions e compare os tipos 1 e 2."
+        },
+        {
+          "name": "The Data Warehouse Toolkit",
+          "provider": "Ralph Kimball e Margy Ross / Wiley",
+          "format": "Livro",
+          "url": "https://www.wiley.com/en-us/the-data-warehouse-toolkit-the-definitive-guide-to-dimensional-modeling-3rd-edition-p-9781118732281",
+          "cost": "Pago",
+          "focus": "Alternativa paga: prefira os capítulos de chaves substitutas e mudanças dimensionais."
+        },
+        {
+          "name": "Add snapshots to your DAG",
+          "provider": "dbt Developer Hub",
+          "format": "Documentação",
+          "url": "https://docs.getdbt.com/docs/build/snapshots",
+          "cost": "Gratuito",
+          "focus": "Veja como a vigência aparece num snapshot para preparar o módulo dbt."
+        },
+        {
+          "name": "Data Engineering Zoomcamp",
+          "provider": "DataTalks.Club",
+          "format": "Curso e vídeos",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "cost": "Gratuito",
+          "focus": "Use a prática de modelagem dimensional do módulo de Analytics Engineering como base para acrescentar histórico."
+        }
+      ],
+      "challenge": "Entregue o Star Schema completo, tabelas de exemplo e uma consulta que reproduz o histórico antes e depois de uma alteração.",
+      "pitfall": "Não junte fatos históricos à versão atual de uma dimensão quando o indicador exige a vigência do evento."
+    },
+    {
+      "id": "S23",
+      "phase": "C",
+      "modules": [
+        "C1"
+      ],
+      "title": "Conectar dbt ao SQL Server e declarar Sources",
+      "problem": "Regras analíticas espalhadas em queries e relatórios ficam difíceis de versionar, testar e rastrear até a origem.",
+      "checklist": [
+        "Instalação e compatibilidade do dbt-sqlserver",
+        "profiles.yml fora do Git",
+        "dbt debug",
+        "Sources e source()",
+        "Modelo staging inicial"
+      ],
+      "resources": [
+        {
+          "name": "dbt Fundamentals",
+          "provider": "dbt Learn",
+          "format": "Curso",
+          "url": "https://learn.getdbt.com/courses/dbt-fundamentals",
+          "cost": "Gratuito",
+          "focus": "Faça as aulas de fontes e modelos, adaptando o ambiente ao SQL Server."
+        },
+        {
+          "name": "dbt-sqlserver",
+          "provider": "dbt-msft / GitHub",
+          "format": "Documentação e exemplos",
+          "url": "https://github.com/dbt-msft/dbt-sqlserver",
+          "cost": "Gratuito",
+          "focus": "Leia a matriz de compatibilidade e os exemplos de conexão do adapter."
+        }
+      ],
+      "challenge": "Crie projeto dbt, confirme dbt debug e execute uma primeira model lendo uma source sintética do SQL Server.",
+      "pitfall": "Use as versões compatíveis do adapter e mantenha perfis com segredos fora do repositório."
+    },
+    {
+      "id": "S24",
+      "phase": "C",
+      "modules": [
+        "C1"
+      ],
+      "title": "Montar dependências e materializações dbt",
+      "problem": "Views e tabelas têm custos diferentes. A escolha da materialização precisa considerar reuso, frequência e atualização.",
+      "checklist": [
+        "Models de staging e marts",
+        "{{ ref() }}",
+        "Materializations view, table e incremental",
+        "unique_key, filtros incrementais e full-refresh",
+        "Lotes repetidos"
+      ],
+      "resources": [
+        {
+          "name": "Materializations",
+          "provider": "dbt Developer Hub",
+          "format": "Documentação",
+          "url": "https://docs.getdbt.com/docs/build/materializations",
+          "cost": "Gratuito",
+          "focus": "Compare tables, views e modelos incrementais e confira as limitações do adapter."
+        },
+        {
+          "name": "dbt Fundamentals",
+          "provider": "dbt Learn",
+          "format": "Curso",
+          "url": "https://learn.getdbt.com/courses/dbt-fundamentals",
+          "cost": "Gratuito",
+          "focus": "Faça a seção de ref e dependências entre modelos."
+        },
+        {
+          "name": "Catálogo de cursos avançados de dbt",
+          "provider": "dbt Learn",
+          "format": "Cursos",
+          "url": "https://learn.getdbt.com/",
+          "cost": "Gratuito",
+          "focus": "Procure o curso de modelos incrementais como aprofundamento."
+        }
+      ],
+      "challenge": "Entregue os primeiros models dbt em cadeia no SQL Server com view, table e um incremental executado duas vezes.",
+      "pitfall": "Incremental sem chave estável ou política para dados atrasados pode perder ou duplicar linhas."
+    },
+    {
+      "id": "S25",
+      "phase": "C",
+      "modules": [
+        "C1"
+      ],
+      "title": "Testar contratos e snapshots",
+      "problem": "Como a transformação tem várias fontes, os erros de chave e valores inválidos precisam falhar antes de chegar aos relatórios.",
+      "checklist": [
+        "unique e not_null",
+        "accepted_values e relationships",
+        "dbt test e dbt build",
+        "Snapshots e SCD Tipo 2",
+        "Teste de lote inválido e versão histórica"
+      ],
+      "resources": [
+        {
+          "name": "Add data tests to your DAG",
+          "provider": "dbt Developer Hub",
+          "format": "Documentação",
+          "url": "https://docs.getdbt.com/docs/build/data-tests",
+          "cost": "Gratuito",
+          "focus": "Implemente os quatro testes genéricos do checklist."
+        },
+        {
+          "name": "Add snapshots to your DAG",
+          "provider": "dbt Developer Hub",
+          "format": "Documentação",
+          "url": "https://docs.getdbt.com/docs/build/snapshots",
+          "cost": "Gratuito",
+          "focus": "Leia estratégias e colunas de validade. Verifique suporte no adapter."
+        },
+        {
+          "name": "dbt-sqlserver",
+          "provider": "dbt-msft / GitHub",
+          "format": "Documentação e exemplos",
+          "url": "https://github.com/dbt-msft/dbt-sqlserver",
+          "cost": "Gratuito",
+          "focus": "Confira compatibilidade de snapshots e materializações no SQL Server."
+        },
+        {
+          "name": "dbt Fundamentals",
+          "provider": "dbt Learn",
+          "format": "Curso",
+          "url": "https://learn.getdbt.com/courses/dbt-fundamentals",
+          "cost": "Gratuito",
+          "focus": "Refaça a prática de data tests e adapte ao seu esquema SQL Server."
+        }
+      ],
+      "challenge": "Crie testes dbt, com um caso reprovado e corrigido, e demonstre duas versões de uma dimensão em laboratório.",
+      "pitfall": "Teste chaves e relações com dados deliberadamente inválidos, além do cenário feliz."
+    },
+    {
+      "id": "S26",
+      "phase": "C",
+      "modules": [
+        "C1"
+      ],
+      "title": "Gerar documentação e linhagem da camada analítica",
+      "problem": "Quem consome uma métrica precisa saber de onde ela vem, qual seu grão e como reproduzir o resultado.",
+      "checklist": [
+        "Descrições em YAML",
+        "Documentação de sources e models",
+        "dbt docs generate e docs serve",
+        "Inspeção do grafo de linhagem",
+        "Inventário de métricas e limitações"
+      ],
+      "resources": [
+        {
+          "name": "About documentation",
+          "provider": "dbt Developer Hub",
+          "format": "Documentação",
+          "url": "https://docs.getdbt.com/docs/build/documentation",
+          "cost": "Gratuito",
+          "focus": "Gere a documentação e confira colunas, descrições e grafo."
+        },
+        {
+          "name": "dbt Fundamentals",
+          "provider": "dbt Learn",
+          "format": "Curso",
+          "url": "https://learn.getdbt.com/courses/dbt-fundamentals",
+          "cost": "Gratuito",
+          "focus": "Revise as aulas de testes e documentos."
+        },
+        {
+          "name": "dbt Community",
+          "provider": "dbt Labs / Slack",
+          "format": "Comunidade",
+          "url": "https://www.getdbt.com/community",
+          "cost": "Gratuito",
+          "focus": "Use a comunidade para dúvidas do adapter com exemplo sintético."
+        }
+      ],
+      "challenge": "Entregue a camada analítica v1 com testes executados e site de documentação dbt reproduzível.",
+      "pitfall": "Revise nomes de esquemas, amostras e metadados antes de divulgar a documentação."
+    },
+    {
+      "id": "S27",
+      "phase": "C",
+      "modules": [
+        "C3"
+      ],
+      "title": "Planejar IAM e armazenamento de objetos",
+      "problem": "O pipeline precisa gravar em um local compartilhado sem receber permissões amplas nem gerar custos fora do laboratório.",
+      "checklist": [
+        "IAM: políticas, roles e menor privilégio",
+        "Credenciais temporárias",
+        "S3: bucket, objetos e prefixos",
+        "Bloqueio de acesso público e criptografia",
+        "Free Tier e orçamento"
+      ],
+      "resources": [
+        {
+          "name": "Security best practices in IAM",
+          "provider": "AWS Documentation",
+          "format": "Documentação",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+          "cost": "Gratuito",
+          "focus": "Leia menor privilégio e credenciais temporárias."
+        },
+        {
+          "name": "What is Amazon S3?",
+          "provider": "AWS Documentation",
+          "format": "Documentação",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+          "cost": "Gratuito",
+          "focus": "Entenda objetos, prefixos e mecanismos de acesso."
+        },
+        {
+          "name": "AWS Free Tier",
+          "provider": "AWS",
+          "format": "Página de referência",
+          "url": "https://aws.amazon.com/free/",
+          "cost": "Gratuito",
+          "focus": "Confira elegibilidade e limites antes de criar um recurso AWS."
+        },
+        {
+          "name": "AWS Cloud Practitioner Essentials",
+          "provider": "AWS Skill Builder",
+          "format": "Curso",
+          "url": "https://aws.amazon.com/pt/training/course-descriptions/cloud-practitioner-essentials/",
+          "cost": "Gratuito",
+          "focus": "Veja conta, responsabilidade compartilhada e Storage."
+        }
+      ],
+      "challenge": "Escreva uma matriz de acesso e uma política de laboratório para upload em um prefixo. Se autorizado, verifique acesso permitido e negado num bucket de teste.",
+      "pitfall": "Mantenha o bucket privado. Curso e documentação gratuitos não significam que o consumo na AWS será gratuito."
+    },
+    {
+      "id": "S28",
+      "phase": "C",
+      "modules": [
+        "C3",
+        "C4"
+      ],
+      "title": "Gravar Parquet e enviar ao S3 via Python",
+      "problem": "Arquivos texto ocupam mais espaço e perdem tipagem. Camadas analíticas usam dados colunares para reduzir leitura.",
+      "checklist": [
+        "CSV vs JSON vs Parquet",
+        "Tipagem, compressão e armazenamento colunar",
+        "pandas.to_parquet com Snappy",
+        "Upload com boto3",
+        "Particionamento por data e manifesto de contagens"
+      ],
+      "resources": [
+        {
+          "name": "DataFrame.to_parquet",
+          "provider": "pandas",
+          "format": "Documentação",
+          "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_parquet.html",
+          "cost": "Gratuito",
+          "focus": "Confirme engine, compression='snappy' e escrita sem índice."
+        },
+        {
+          "name": "Apache Parquet documentation",
+          "provider": "Apache Parquet",
+          "format": "Documentação",
+          "url": "https://parquet.apache.org/docs/",
+          "cost": "Gratuito",
+          "focus": "Leia sobre colunas, esquema e compressão."
+        },
+        {
+          "name": "Uploading files",
+          "provider": "AWS / Boto3",
+          "format": "Documentação",
+          "url": "https://docs.aws.amazon.com/boto3/latest/guide/s3-uploading-files.html",
+          "cost": "Gratuito",
+          "focus": "Use upload_file com a credencial local do laboratório e sem token no código."
+        },
+        {
+          "name": "Data Engineering Zoomcamp",
+          "provider": "DataTalks.Club",
+          "format": "Curso e vídeos",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "cost": "Gratuito",
+          "focus": "Veja como o curso organiza arquivos para ingestão. Use Boto3 e S3 para a implementação desta semana."
+        }
+      ],
+      "challenge": "Entregue Parquet sintético no S3 via script Python, com comparação CSV/JSON/Parquet e verificação de tipos, contagem e tamanho.",
+      "pitfall": "Meça bytes e mantenha partições com volume suficiente. Muitos arquivos pequenos prejudicam a leitura."
+    },
+    {
+      "id": "S29",
+      "phase": "C",
+      "modules": [
+        "C3",
+        "C4"
+      ],
+      "title": "Catalogar arquivos com AWS Glue",
+      "problem": "Com objetos no S3, consultas SQL precisam de metadados que descrevam esquemas, formatos e partições.",
+      "checklist": [
+        "Glue Data Catalog: bancos e tabelas",
+        "Crawler e alternativas de registro explícito",
+        "Partições de data",
+        "Esquema Parquet e consistência entre arquivos",
+        "Permissões e custos do catálogo"
+      ],
+      "resources": [
+        {
+          "name": "AWS Glue Data Catalog and crawlers",
+          "provider": "AWS Documentation",
+          "format": "Documentação",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+          "cost": "Gratuito",
+          "focus": "Leia Data Catalog, tabelas externas e o uso de crawlers."
+        },
+        {
+          "name": "What is Amazon S3?",
+          "provider": "AWS Documentation",
+          "format": "Documentação",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+          "cost": "Gratuito",
+          "focus": "Revise prefixos e associe o caminho da tabela às partições."
+        },
+        {
+          "name": "AWS Cloud Practitioner Essentials",
+          "provider": "AWS Skill Builder",
+          "format": "Curso",
+          "url": "https://aws.amazon.com/pt/training/course-descriptions/cloud-practitioner-essentials/",
+          "cost": "Gratuito",
+          "focus": "Encontre o trecho de serviços de analytics e identifique a função do Glue."
+        }
+      ],
+      "challenge": "Cadastre uma tabela de exemplo no Glue Catalog e valide esquema, localização e duas partições no laboratório.",
+      "pitfall": "Não deixe o crawler definir sozinho um contrato de dados que precisa ser estável."
+    },
+    {
+      "id": "S30",
+      "phase": "C",
+      "modules": [
+        "C3",
+        "C4"
+      ],
+      "title": "Consultar Parquet no Athena e medir leitura",
+      "problem": "Consultas serverless podem ler arquivos desnecessários se o filtro não utilizar partições e se o layout for inadequado.",
+      "checklist": [
+        "Athena e Glue Catalog",
+        "Workgroup e destino privado dos resultados",
+        "SQL com filtro de partição",
+        "CSV vs Parquet por bytes lidos",
+        "Contagens e totais conciliados"
+      ],
+      "resources": [
+        {
+          "name": "What is Amazon Athena?",
+          "provider": "AWS Documentation",
+          "format": "Documentação",
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+          "cost": "Gratuito",
+          "focus": "Siga os tópicos de integração com o catálogo e observe bytes escaneados."
+        },
+        {
+          "name": "AWS Glue Data Catalog and crawlers",
+          "provider": "AWS Documentation",
+          "format": "Documentação",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+          "cost": "Gratuito",
+          "focus": "Revise partições disponíveis no catálogo."
+        },
+        {
+          "name": "DataFrame.to_parquet",
+          "provider": "pandas",
+          "format": "Documentação",
+          "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_parquet.html",
+          "cost": "Gratuito",
+          "focus": "Consulte partition_cols e valide estrutura de arquivos."
+        },
+        {
+          "name": "Conceitos básicos do Amazon Athena",
+          "provider": "AWS Documentation",
+          "format": "Tutorial prático",
+          "url": "https://docs.aws.amazon.com/pt_br/athena/latest/ug/getting-started.html",
+          "cost": "Gratuito",
+          "focus": "Execute uma consulta de exemplo e inspecione o resultado. Recursos próprios podem gerar cobrança."
+        }
+      ],
+      "challenge": "Entregue três consultas Athena no S3 com resultado conferido e comparação de bytes lidos com/sem filtro de partição.",
+      "pitfall": "Confirme as partições e o limite de bytes antes de explorar tabelas grandes. Controle custo de consultas e do armazenamento."
+    },
+    {
+      "id": "S31",
+      "phase": "C",
+      "modules": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "title": "Consolidar a demonstração de ponta a ponta",
+      "problem": "Uma entrega técnica precisa mostrar a ligação entre fonte, regras, validações, camada analítica e resultado.",
+      "checklist": [
+        "Inventário e contrato do lote",
+        "ETL, Docker, Airflow e qualidade",
+        "Modelos dbt e estrela",
+        "Parquet, catálogo e SQL no Athena",
+        "Métricas de tempo, custo e qualidade"
+      ],
+      "resources": [
+        {
+          "name": "Data Engineering Zoomcamp Final Project",
+          "provider": "DataTalks.Club",
+          "format": "Guia prático",
+          "url": "https://datatalksclub.github.io/docs/courses/data-engineering-zoomcamp/project/",
+          "cost": "Gratuito",
+          "focus": "Use a lista de evidências de um projeto reproduzível."
+        },
+        {
+          "name": "AWS Well-Architected Data Analytics Lens",
+          "provider": "AWS Architecture Center",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/",
+          "cost": "Gratuito",
+          "focus": "Revise operação e custo para explicar decisões na demonstração."
+        },
+        {
+          "name": "About documentation",
+          "provider": "dbt Developer Hub",
+          "format": "Documentação",
+          "url": "https://docs.getdbt.com/docs/build/documentation",
+          "cost": "Gratuito",
+          "focus": "Use a documentação do dbt para apresentar linhagem e grão."
+        }
+      ],
+      "challenge": "Faça roteiro e ensaio de demonstração usando dados sintéticos. Registre uma falha controlada e como foi recuperada.",
+      "pitfall": "Use métricas medidas no laboratório e rotule estimativas como estimativas."
+    },
+    {
+      "id": "S32",
+      "phase": "C",
+      "modules": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "title": "Preparar a apresentação interna do projeto",
+      "problem": "A gestão precisa entender o problema, o resultado e a decisão necessária com exemplos e riscos legíveis.",
+      "checklist": [
+        "Narrativa do problema à solução",
+        "Fluxo de arquitetura e responsabilidades",
+        "Demonstração e critérios de aceitação",
+        "Riscos, custos e manutenção",
+        "Próximas etapas e perguntas da gestão"
+      ],
+      "resources": [
+        {
+          "name": "Data Engineering Zoomcamp Final Project",
+          "provider": "DataTalks.Club",
+          "format": "Guia prático",
+          "url": "https://datatalksclub.github.io/docs/courses/data-engineering-zoomcamp/project/",
+          "cost": "Gratuito",
+          "focus": "Revise os critérios de explicação do problema e de documentação do projeto."
+        },
+        {
+          "name": "AWS Well-Architected Data Analytics Lens",
+          "provider": "AWS Architecture Center",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/",
+          "cost": "Gratuito",
+          "focus": "Use os pilares relevantes como perguntas de revisão da arquitetura."
+        }
+      ],
+      "challenge": "Entregue os slides e o roteiro de uma apresentação interna do projeto. Submeta a versão aprovada usando o canal definido pela empresa.",
+      "pitfall": "Portfólio externo deve reproduzir o caso com dados sintéticos e remover referências internas."
+    },
+    {
+      "id": "S33",
+      "phase": "C",
+      "modules": [
+        "C3"
+      ],
+      "title": "Estudar conceitos de nuvem e responsabilidade compartilhada",
+      "problem": "Decisões de arquitetura dependem de entender o que cabe à AWS, ao cliente e à equipe de dados.",
+      "checklist": [
+        "Regiões e zonas de disponibilidade",
+        "Responsabilidade compartilhada",
+        "Elasticidade e disponibilidade",
+        "Pilares Well-Architected",
+        "Domínios do CLF-C02"
+      ],
+      "resources": [
+        {
+          "name": "AWS Cloud Practitioner Essentials",
+          "provider": "AWS Skill Builder",
+          "format": "Curso",
+          "url": "https://aws.amazon.com/pt/training/course-descriptions/cloud-practitioner-essentials/",
+          "cost": "Gratuito",
+          "focus": "Faça a introdução a nuvem, infraestrutura global e responsabilidades."
+        },
+        {
+          "name": "AWS Certified Cloud Practitioner Exam Guide (CLF-C02)",
+          "provider": "AWS Training and Certification",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/",
+          "cost": "Gratuito",
+          "focus": "Leia o domínio Cloud Concepts e monte uma lista de lacunas."
+        }
+      ],
+      "challenge": "Versione um resumo próprio com exemplos de responsabilidade aplicados ao pipeline de estudo.",
+      "pitfall": "Explique cada decisão com um cenário. Definições decoradas desaparecem rapidamente."
+    },
+    {
+      "id": "S34",
+      "phase": "C",
+      "modules": [
+        "C3"
+      ],
+      "title": "Revisar IAM, segurança e governança para o exame",
+      "problem": "Projetos precisam separar acesso, responsabilidades e evidências de auditoria de forma que seja possível investigar incidentes.",
+      "checklist": [
+        "IAM users e roles",
+        "Menor privilégio e MFA",
+        "Responsabilidade por criptografia e logs",
+        "Ferramentas de governança",
+        "Questões do domínio Security and Compliance"
+      ],
+      "resources": [
+        {
+          "name": "AWS Certified Cloud Practitioner Exam Guide (CLF-C02)",
+          "provider": "AWS Training and Certification",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/",
+          "cost": "Gratuito",
+          "focus": "Estude o domínio Security and Compliance e faça perguntas de revisão."
+        },
+        {
+          "name": "Security best practices in IAM",
+          "provider": "AWS Documentation",
+          "format": "Documentação",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+          "cost": "Gratuito",
+          "focus": "Leia sobre MFA, permissões temporárias e revisão de acessos."
+        },
+        {
+          "name": "AWS Cloud Practitioner Essentials",
+          "provider": "AWS Skill Builder",
+          "format": "Curso",
+          "url": "https://aws.amazon.com/pt/training/course-descriptions/cloud-practitioner-essentials/",
+          "cost": "Gratuito",
+          "focus": "Revise o módulo de segurança e os serviços de governança."
+        }
+      ],
+      "challenge": "Crie flashcards próprios e um exercício de decisão justificando permissões e responsabilidade do cliente.",
+      "pitfall": "Justifique escolhas por cenário. Permissões amplas para simplificar o laboratório criam hábito ruim."
+    },
+    {
+      "id": "S35",
+      "phase": "C",
+      "modules": [
+        "C3"
+      ],
+      "title": "Comparar serviços, cobrança e suporte",
+      "problem": "A opção mais simples para mover dados depende do tipo de carga, das operações cobradas e de quem mantém a infraestrutura.",
+      "checklist": [
+        "EC2 vs Lambda",
+        "S3, Glue, Athena e armazenamento",
+        "Preços por uso e Free Tier",
+        "Budgets e planos de suporte",
+        "Simulado por domínio"
+      ],
+      "resources": [
+        {
+          "name": "AWS Cloud Practitioner Essentials",
+          "provider": "AWS Skill Builder",
+          "format": "Curso",
+          "url": "https://aws.amazon.com/pt/training/course-descriptions/cloud-practitioner-essentials/",
+          "cost": "Gratuito",
+          "focus": "Revise Compute, Storage, Billing and Pricing."
+        },
+        {
+          "name": "AWS Cloud Practitioner Study Guide",
+          "provider": "AWS Builder Center",
+          "format": "Guia",
+          "url": "https://builder.aws.com/content/3IcVJzqY02KtKXrSGKJDuXXqxT4",
+          "cost": "Gratuito",
+          "focus": "Use a tabela de serviços e faça um simulado diagnóstico."
+        },
+        {
+          "name": "AWS Certified Cloud Practitioner Exam Guide (CLF-C02)",
+          "provider": "AWS Training and Certification",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/",
+          "cost": "Gratuito",
+          "focus": "Compare os domínios Technology and Services e Billing, Pricing and Support."
+        }
+      ],
+      "challenge": "Versione uma matriz comparando EC2, Lambda, Glue e Athena no caso de estudo, com hipóteses de custo e lacunas do simulado.",
+      "pitfall": "Separe custo do exame, preço de curso e consumo dos serviços. Refaça questões erradas com justificativa."
+    },
+    {
+      "id": "S36",
+      "phase": "C",
+      "modules": [
+        "C3"
+      ],
+      "title": "Preparar e realizar o exame CLF-C02",
+      "problem": "A prova serve para validar fundamentos de nuvem e mostrar lacunas antes de assumir decisões de arquitetura.",
+      "checklist": [
+        "Simulado completo com tempo",
+        "Revisão de erros por domínio",
+        "Verificação de modalidade e requisitos",
+        "Decisão de agendar e pagar o exame",
+        "Registro de resultados e próximos passos"
+      ],
+      "resources": [
+        {
+          "name": "AWS Certified Cloud Practitioner Exam Guide (CLF-C02)",
+          "provider": "AWS Training and Certification",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/",
+          "cost": "Gratuito",
+          "focus": "Compare sua preparação com todos os domínios e verifique o escopo."
+        },
+        {
+          "name": "AWS Cloud Practitioner Study Guide",
+          "provider": "AWS Builder Center",
+          "format": "Guia",
+          "url": "https://builder.aws.com/content/3IcVJzqY02KtKXrSGKJDuXXqxT4",
+          "cost": "Gratuito",
+          "focus": "Use as orientações e perguntas de revisão."
+        },
+        {
+          "name": "AWS Certified Cloud Practitioner (CLF-C02)",
+          "provider": "AWS Training and Certification",
+          "format": "Exame",
+          "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+          "cost": "Pago",
+          "focus": "Confira condições oficiais; inscrição e realização do exame são pagas."
+        },
+        {
+          "name": "AWS Cloud Practitioner Essentials",
+          "provider": "AWS Skill Builder",
+          "format": "Curso",
+          "url": "https://aws.amazon.com/pt/training/course-descriptions/cloud-practitioner-essentials/",
+          "cost": "Gratuito",
+          "focus": "Volte às aulas correspondentes aos domínios com mais erros no seu simulado."
+        }
+      ],
+      "challenge": "Entregável previsto: exame AWS Cloud Practitioner (CLF-C02). Versione somente seu plano de preparação e reflexões, sem questões restritas.",
+      "pitfall": "Faça o exame quando tiver preparação e orçamento. O plano não inclui inscrição automática."
+    },
+    {
+      "id": "S37",
+      "phase": "C",
+      "modules": [
+        "C4"
+      ],
+      "title": "Processar lotes com Spark e DataFrames",
+      "problem": "Transformações que excedem a memória de um processo precisam distribuir leitura e cálculo sem mudar a regra de negócio.",
+      "checklist": [
+        "SparkSession e DataFrames",
+        "Leitura CSV e Parquet",
+        "Seleção, agregação e join",
+        "Execução preguiçosa",
+        "Conciliação Spark vs pandas"
+      ],
+      "resources": [
+        {
+          "name": "Apache Spark Quick Start",
+          "provider": "Apache Spark",
+          "format": "Documentação",
+          "url": "https://spark.apache.org/docs/latest/quick-start.html",
+          "cost": "Gratuito",
+          "focus": "Execute o Quick Start com DataFrames e entenda transformations e actions."
+        },
+        {
+          "name": "Data Engineering Zoomcamp",
+          "provider": "DataTalks.Club",
+          "format": "Curso e vídeos",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "cost": "Gratuito",
+          "focus": "Assista ao módulo Batch Processing e rode uma transformação pequena."
+        }
+      ],
+      "challenge": "Implemente a mesma agregação em pandas e Spark e compare resultados e preparação do ambiente com fixtures.",
+      "pitfall": "Comece com um lote pequeno e verifique equivalência. Use distribuição quando houver um motivo medido."
+    },
+    {
+      "id": "S38",
+      "phase": "C",
+      "modules": [
+        "C4"
+      ],
+      "title": "Organizar arquivos e partições para batch",
+      "problem": "Mesmo distribuído, um ETL pode gastar mais tempo lendo arquivos pequenos e embaralhando dados do que transformando.",
+      "checklist": [
+        "Partições de leitura e escrita",
+        "repartition vs coalesce",
+        "Shuffle em agregações e joins",
+        "Compactação e tamanhos-alvo",
+        "Observação com explain e medidas"
+      ],
+      "resources": [
+        {
+          "name": "Data Engineering Zoomcamp",
+          "provider": "DataTalks.Club",
+          "format": "Curso e vídeos",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "cost": "Gratuito",
+          "focus": "Veja as aulas Spark de particionamento e joins."
+        },
+        {
+          "name": "Apache Spark Quick Start",
+          "provider": "Apache Spark",
+          "format": "Documentação",
+          "url": "https://spark.apache.org/docs/latest/quick-start.html",
+          "cost": "Gratuito",
+          "focus": "Revise DataFrames e operações antes de comparar planos."
+        },
+        {
+          "name": "Apache Parquet documentation",
+          "provider": "Apache Parquet",
+          "format": "Documentação",
+          "url": "https://parquet.apache.org/docs/",
+          "cost": "Gratuito",
+          "focus": "Leia sobre metadados e o layout colunar."
+        }
+      ],
+      "challenge": "Crie dois layouts Parquet e compare arquivos, bytes, tempo e plano em um benchmark reproduzível.",
+      "pitfall": "Evite ajustar partições para uma única amostra. Registre quantidade de dados, configuração e limites do teste."
+    },
+    {
+      "id": "S39",
+      "phase": "C",
+      "modules": [
+        "C3"
+      ],
+      "title": "Modelar eventos e filas com Kafka",
+      "problem": "Uma fonte contínua precisa desacoplar produtor e consumidor e permitir reprocessamento de eventos.",
+      "checklist": [
+        "Eventos e contrato do payload",
+        "Tópicos e partições",
+        "Chave, offsets e grupos consumidores",
+        "Retenção e replay",
+        "Execução local com dados sintéticos"
+      ],
+      "resources": [
+        {
+          "name": "Apache Kafka Quickstart",
+          "provider": "Apache Kafka",
+          "format": "Laboratório",
+          "url": "https://kafka.apache.org/quickstart/",
+          "cost": "Gratuito",
+          "focus": "Produza e consuma mensagens no Quickstart e teste um novo grupo."
+        },
+        {
+          "name": "Data Engineering Zoomcamp",
+          "provider": "DataTalks.Club",
+          "format": "Curso e vídeos",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "cost": "Gratuito",
+          "focus": "Assista ao módulo Streaming e observe tópicos e chaves."
+        }
+      ],
+      "challenge": "Entregue produtor e consumidor locais de eventos sintéticos, com payload versionado e demonstração de replay.",
+      "pitfall": "A ordem precisa ser interpretada por partição. Defina chave e tolerância a eventos duplicados."
+    },
+    {
+      "id": "S40",
+      "phase": "C",
+      "modules": [
+        "C4"
+      ],
+      "title": "Consumir eventos com Spark Structured Streaming",
+      "problem": "Dados contínuos precisam de agregações periódicas, com retomada após interrupção e tratamento de atrasos.",
+      "checklist": [
+        "Structured Streaming e micro-batches",
+        "Tempo do evento vs processamento",
+        "Janelas e watermarks",
+        "Checkpoints e modo de saída",
+        "Duplicidade e replay"
+      ],
+      "resources": [
+        {
+          "name": "Structured Streaming Programming Guide",
+          "provider": "Apache Spark",
+          "format": "Documentação",
+          "url": "https://spark.apache.org/docs/latest/streaming/index.html",
+          "cost": "Gratuito",
+          "focus": "Siga o Quick Example, depois consulte janelas, atraso e checkpoints."
+        },
+        {
+          "name": "Data Engineering Zoomcamp",
+          "provider": "DataTalks.Club",
+          "format": "Curso e vídeos",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+          "cost": "Gratuito",
+          "focus": "Veja a seção de processamento de eventos e reconcilie com a saída batch."
+        }
+      ],
+      "challenge": "Crie um streaming que agrega eventos sintéticos por janela. Reinicie usando o checkpoint e compare a saída esperada.",
+      "pitfall": "Grave o checkpoint em destino persistente e planeje como lidar com eventos atrasados além do watermark."
+    },
+    {
+      "id": "S41",
+      "phase": "C",
+      "modules": [
+        "B4",
+        "C3"
+      ],
+      "title": "Definir contratos e observabilidade para o Data Lake",
+      "problem": "Um Data Lake só fica operável se houver detecção de atrasos, mudanças de esquema e falhas de carga.",
+      "checklist": [
+        "Contrato de entrada e mudança de esquema",
+        "Indicadores de volume, frescor e falha",
+        "Baseline e limites",
+        "Logs e eventos de linhagem",
+        "Trava antes de publicar"
+      ],
+      "resources": [
+        {
+          "name": "AWS Well-Architected Data Analytics Lens",
+          "provider": "AWS Architecture Center",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/",
+          "cost": "Gratuito",
+          "focus": "Leia práticas de operação e confiabilidade em analytics."
+        },
+        {
+          "name": "About OpenLineage",
+          "provider": "OpenLineage",
+          "format": "Documentação",
+          "url": "https://openlineage.io/docs/",
+          "cost": "Gratuito",
+          "focus": "Identifique job, run e dataset num evento de linhagem."
+        },
+        {
+          "name": "Run a Checkpoint",
+          "provider": "Great Expectations",
+          "format": "Documentação",
+          "url": "https://docs.greatexpectations.io/docs/core/trigger_actions_based_on_results/run_a_checkpoint/",
+          "cost": "Gratuito",
+          "focus": "Use um Checkpoint como evidência de qualidade upstream."
+        },
+        {
+          "name": "Try GX Core",
+          "provider": "Great Expectations",
+          "format": "Laboratório",
+          "url": "https://docs.greatexpectations.io/docs/core/introduction/try_gx/",
+          "cost": "Gratuito",
+          "focus": "Gere resultados de validação com dois lotes para alimentar seu relatório de saúde."
+        }
+      ],
+      "challenge": "Adicione validações e um relatório de saúde a um lote de teste. Inclua responsáveis e ações para cada alerta.",
+      "pitfall": "Use alertas com ação definida. Ruído sem dono acaba ignorado."
+    },
+    {
+      "id": "S42",
+      "phase": "C",
+      "modules": [
+        "C1",
+        "C3"
+      ],
+      "title": "Versionar testes e configurar CI para dados",
+      "problem": "Uma alteração de modelo pode quebrar contratos antes de chegar ao ambiente de execução. A CI deve detectar isso com um lote pequeno.",
+      "checklist": [
+        "Pull request e verificações",
+        "GitHub Actions e workflow mínimo",
+        "Testes Python e dbt com fixtures",
+        "Segredos por ambiente",
+        "Artefatos de teste sem dados reais"
+      ],
+      "resources": [
+        {
+          "name": "GitHub Actions documentation",
+          "provider": "GitHub Docs",
+          "format": "Documentação",
+          "url": "https://docs.github.com/en/actions",
+          "cost": "Gratuito",
+          "focus": "Leia Quickstart e configure um workflow de testes num projeto de treino."
+        },
+        {
+          "name": "Add data tests to your DAG",
+          "provider": "dbt Developer Hub",
+          "format": "Documentação",
+          "url": "https://docs.getdbt.com/docs/build/data-tests",
+          "cost": "Gratuito",
+          "focus": "Inclua exemplos de testes genéricos e um modelo deliberadamente inválido."
+        },
+        {
+          "name": "Get Started with pytest",
+          "provider": "pytest",
+          "format": "Documentação",
+          "url": "https://docs.pytest.org/en/stable/getting-started.html",
+          "cost": "Gratuito",
+          "focus": "Revise estados de falha e saída dos testes."
+        },
+        {
+          "name": "Test with Actions",
+          "provider": "GitHub Skills",
+          "format": "Curso prático",
+          "url": "https://github.com/skills/test-with-actions",
+          "cost": "Gratuito",
+          "focus": "Faça o exercício de CI e adapte as verificações para o ETL e os modelos."
+        }
+      ],
+      "challenge": "Entregue CI que roda testes em uma branch, falha num caso intencional e recupera com a correção.",
+      "pitfall": "Evite executar testes com credenciais de produção. Use destino local ou ambiente isolado."
+    },
+    {
+      "id": "S43",
+      "phase": "C",
+      "modules": [
+        "B3",
+        "C3"
+      ],
+      "title": "Planejar recuperação e reprocessamento de lotes",
+      "problem": "Uma queda parcial precisa ter procedimento de recuperação que preserve o destino e reduza tempo de indisponibilidade.",
+      "checklist": [
+        "Backfill e replay",
+        "Estado do lote e deduplicação",
+        "RTO e RPO como objetivos de teste",
+        "Runbook e rollback",
+        "Simulação de incidente"
+      ],
+      "resources": [
+        {
+          "name": "Airflow Core Concepts",
+          "provider": "Apache Airflow",
+          "format": "Documentação",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/",
+          "cost": "Gratuito",
+          "focus": "Revise DAG Runs, intervalos de dados e estratégias de backfill conforme a versão."
+        },
+        {
+          "name": "AWS Well-Architected Data Analytics Lens",
+          "provider": "AWS Architecture Center",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/",
+          "cost": "Gratuito",
+          "focus": "Use as perguntas de confiabilidade e recuperação."
+        },
+        {
+          "name": "Logging facility for Python",
+          "provider": "Python Software Foundation",
+          "format": "Documentação",
+          "url": "https://docs.python.org/3/library/logging.html",
+          "cost": "Gratuito",
+          "focus": "Padronize logs de uma execução malsucedida e da recuperação."
+        },
+        {
+          "name": "Data Engineering Zoomcamp Final Project",
+          "provider": "DataTalks.Club",
+          "format": "Guia prático",
+          "url": "https://datatalksclub.github.io/docs/courses/data-engineering-zoomcamp/project/",
+          "cost": "Gratuito",
+          "focus": "Use os critérios de reprodução para registrar o incidente e a recuperação."
+        }
+      ],
+      "challenge": "Simule uma interrupção, reexecute o intervalo e entregue um runbook com evidência de recuperação e contagens.",
+      "pitfall": "Reprocessar um lote inteiro exige idempotência. Confira o destino antes e após o backfill."
+    },
+    {
+      "id": "S44",
+      "phase": "C",
+      "modules": [
+        "C3",
+        "C4"
+      ],
+      "title": "Desenhar a arquitetura Fase A do Data Lake",
+      "problem": "O primeiro recorte do Data Lake precisa justificar fontes, camadas, contratos e responsabilidades com um escopo operável.",
+      "checklist": [
+        "Fontes e ingestão batch",
+        "S3 com camadas raw, curated e consumo",
+        "Parquet, Glue e Athena",
+        "Fluxos batch/streaming e dependências",
+        "Fronteiras e limites da Fase A"
+      ],
+      "resources": [
+        {
+          "name": "AWS Well-Architected Data Analytics Lens",
+          "provider": "AWS Architecture Center",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/",
+          "cost": "Gratuito",
+          "focus": "Use os cenários de arquitetura de analytics e documente as decisões."
+        },
+        {
+          "name": "Data Engineering Zoomcamp Final Project",
+          "provider": "DataTalks.Club",
+          "format": "Guia prático",
+          "url": "https://datatalksclub.github.io/docs/courses/data-engineering-zoomcamp/project/",
+          "cost": "Gratuito",
+          "focus": "Veja como apresentar arquitetura, reprodução e limitações."
+        },
+        {
+          "name": "AWS Glue Data Catalog and crawlers",
+          "provider": "AWS Documentation",
+          "format": "Documentação",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html",
+          "cost": "Gratuito",
+          "focus": "Valide a posição do catálogo no fluxo."
+        }
+      ],
+      "challenge": "Versione o diagrama da Fase A com um fluxo ponta a ponta, contratos e dependências externas, usando nomes genéricos.",
+      "pitfall": "Mantenha o primeiro recorte pequeno e vincule cada componente a um problema medido."
+    },
+    {
+      "id": "S45",
+      "phase": "C",
+      "modules": [
+        "C3"
+      ],
+      "title": "Revisar acesso, custos e operação do piloto",
+      "problem": "Um piloto pode crescer sem controle se ninguém souber quanto custa ou detém permissões e responsabilidades.",
+      "checklist": [
+        "Limites de custos, TTL e lifecycle",
+        "IAM por função e revisão de acesso",
+        "Controles para saída Athena",
+        "Donos, escalonamento e observabilidade",
+        "Critérios para entrada em produção"
+      ],
+      "resources": [
+        {
+          "name": "Security best practices in IAM",
+          "provider": "AWS Documentation",
+          "format": "Documentação",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+          "cost": "Gratuito",
+          "focus": "Revise políticas mínimas, credenciais temporárias e análise de acesso."
+        },
+        {
+          "name": "AWS Well-Architected Data Analytics Lens",
+          "provider": "AWS Architecture Center",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/",
+          "cost": "Gratuito",
+          "focus": "Consulte segurança, custos e excelência operacional."
+        },
+        {
+          "name": "AWS Free Tier",
+          "provider": "AWS",
+          "format": "Página de referência",
+          "url": "https://aws.amazon.com/free/",
+          "cost": "Gratuito",
+          "focus": "Confira cobertura e limites para as contas do laboratório."
+        },
+        {
+          "name": "AWS Cloud Practitioner Essentials",
+          "provider": "AWS Skill Builder",
+          "format": "Curso",
+          "url": "https://aws.amazon.com/pt/training/course-descriptions/cloud-practitioner-essentials/",
+          "cost": "Gratuito",
+          "focus": "Revise cobrança, controles de acesso e ferramentas para acompanhar o custo."
+        }
+      ],
+      "challenge": "Entregue uma análise de custo por lote e um checklist de revisão de acessos para o piloto. Documente premissas e limites.",
+      "pitfall": "Faça testes de acesso aprovado e negado num ambiente de treino. Dados e segredos corporativos ficam fora do GitHub."
+    },
+    {
+      "id": "S46",
+      "phase": "C",
+      "modules": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "title": "Validar o piloto em ambiente reproduzível",
+      "problem": "Uma arquitetura precisa de evidência operacional antes de assumir que está pronta para produção.",
+      "checklist": [
+        "Teste integrado com dados sintéticos",
+        "Validação de carga e restauração",
+        "Latência, custo e confiabilidade",
+        "Plano de rollback e observabilidade",
+        "Critérios de go/no-go"
+      ],
+      "resources": [
+        {
+          "name": "Data Engineering Zoomcamp Final Project",
+          "provider": "DataTalks.Club",
+          "format": "Guia prático",
+          "url": "https://datatalksclub.github.io/docs/courses/data-engineering-zoomcamp/project/",
+          "cost": "Gratuito",
+          "focus": "Use os critérios de projeto final para reprodução e evidências."
+        },
+        {
+          "name": "AWS Well-Architected Data Analytics Lens",
+          "provider": "AWS Architecture Center",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/",
+          "cost": "Gratuito",
+          "focus": "Revise confiabilidade e operação para o checklist de aceite."
+        },
+        {
+          "name": "GitHub Actions documentation",
+          "provider": "GitHub Docs",
+          "format": "Documentação",
+          "url": "https://docs.github.com/en/actions",
+          "cost": "Gratuito",
+          "focus": "Automatize verificações reproduzíveis da branch do piloto."
+        }
+      ],
+      "challenge": "Rode o piloto de ponta a ponta com lote bom, lote inválido e repetição. Versione evidências e decisão de aceite.",
+      "pitfall": "Teste a recuperação antes de uma implantação. Um único teste bem-sucedido não representa operação."
+    },
+    {
+      "id": "S47",
+      "phase": "C",
+      "modules": [
+        "C3"
+      ],
+      "title": "Apresentar proposta e roadmap do Data Lake",
+      "problem": "A gestão precisa decidir se o piloto deve virar serviço, com escopo, responsáveis e custo claros.",
+      "checklist": [
+        "Arquitetura da Fase A e fronteiras",
+        "Custo e resultado do piloto",
+        "Riscos, responsabilidades e critérios de operação",
+        "Roadmap e dependências",
+        "Próxima decisão e aprovação interna"
+      ],
+      "resources": [
+        {
+          "name": "AWS Well-Architected Data Analytics Lens",
+          "provider": "AWS Architecture Center",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/",
+          "cost": "Gratuito",
+          "focus": "Revise os trade-offs de segurança, custo, confiabilidade e operação."
+        },
+        {
+          "name": "Data Engineering Zoomcamp Final Project",
+          "provider": "DataTalks.Club",
+          "format": "Guia prático",
+          "url": "https://datatalksclub.github.io/docs/courses/data-engineering-zoomcamp/project/",
+          "cost": "Gratuito",
+          "focus": "Use o guia para organizar repositório, demonstração e documentação de resultados."
+        }
+      ],
+      "challenge": "Entregue proposta formal e roteiro de apresentação do Data Lake, com roadmap e condição de aprovação para produção.",
+      "pitfall": "Separe o que foi medido no laboratório do que ainda precisa de validação no ambiente autorizado."
+    },
+    {
+      "id": "S48",
+      "phase": "C",
+      "modules": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "title": "Preparar a entrada em produção da Fase A",
+      "problem": "O último passo é tornar a instalação, o monitoramento e a reversão repetíveis, com responsabilidade de operação definida.",
+      "checklist": [
+        "Pacote versionado de implantação",
+        "Aprovação e janela de mudança",
+        "Primeiro lote, smoke test e rollback",
+        "Rotina de suporte e validação após publicação",
+        "Registro final da entrega e retrospectiva"
+      ],
+      "resources": [
+        {
+          "name": "AWS Well-Architected Data Analytics Lens",
+          "provider": "AWS Architecture Center",
+          "format": "Guia",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/",
+          "cost": "Gratuito",
+          "focus": "Use os capítulos de excelência operacional e confiabilidade para validar o plano de implantação."
+        },
+        {
+          "name": "GitHub Actions documentation",
+          "provider": "GitHub Docs",
+          "format": "Documentação",
+          "url": "https://docs.github.com/en/actions",
+          "cost": "Gratuito",
+          "focus": "Consulte aprovações e ambientes no desenho do deploy."
+        },
+        {
+          "name": "About OpenLineage",
+          "provider": "OpenLineage",
+          "format": "Documentação",
+          "url": "https://openlineage.io/docs/",
+          "cost": "Gratuito",
+          "focus": "Use evidência de run e dataset para rastrear o primeiro lote."
+        },
+        {
+          "name": "Data Engineering Zoomcamp Final Project",
+          "provider": "DataTalks.Club",
+          "format": "Guia prático",
+          "url": "https://datatalksclub.github.io/docs/courses/data-engineering-zoomcamp/project/",
+          "cost": "Gratuito",
+          "focus": "Use o checklist de entrega para validar reprodução e evidências do piloto."
+        }
+      ],
+      "challenge": "Entregável planejado: arquitetura Fase A do Data Lake em produção quando houver autorização. No laboratório, entregue a release reproduzível, o plano de rollout e o relatório do piloto.",
+      "pitfall": "Produção exige aprovação e responsável pelo on-call. Sem esse acesso ou aval, finalize a evidência em ambiente de teste."
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Inventário de dados",
+      "months": "Meses 1–2",
+      "problem": "Mapeie tabelas dos SQL Servers e planilhas no escopo autorizado, com dono, grão, frequência e dependências.",
+      "weeks": [
+        "S03",
+        "S07",
+        "S09"
+      ],
+      "challenge": "Inventário com responsáveis e lacunas identificadas."
+    },
+    {
+      "id": "M2",
+      "title": "Pipeline de planilhas",
+      "months": "Meses 2–3",
+      "problem": "Automatize e agende a consolidação de arquivos Excel e Google Sheets.",
+      "weeks": [
+        "S06",
+        "S10"
+      ],
+      "challenge": "Script, agenda e registro de pelo menos duas execuções consistentes."
+    },
+    {
+      "id": "M3",
+      "title": "Pipeline ETL orquestrado",
+      "months": "Meses 4–5",
+      "problem": "Use Airflow para extrair do SQL Server, validar e carregar uma tabela analítica.",
+      "weeks": [
+        "S12",
+        "S16",
+        "S18",
+        "S20"
+      ],
+      "challenge": "DAG versionado, evidências de sucesso e falha e rotina de reprocessamento."
+    },
+    {
+      "id": "M4",
+      "title": "Camada analítica com dbt",
+      "months": "Meses 7–9",
+      "problem": "Construa a primeira versão da camada analítica com modelos testados, documentados e ligados ao modelo dimensional.",
+      "weeks": [
+        "S22",
+        "S24",
+        "S26"
+      ],
+      "challenge": "Models dbt, testes aprovados e site de documentação gerado."
+    },
+    {
+      "id": "M5",
+      "title": "Dados no S3 e Athena",
+      "months": "Meses 9–11",
+      "problem": "Disponibilize arquivos Parquet no S3, catalogados e consultáveis no Athena.",
+      "weeks": [
+        "S28",
+        "S29",
+        "S30"
+      ],
+      "challenge": "Consultas reproduzíveis no Athena com contagens e bytes lidos."
+    },
+    {
+      "id": "M6",
+      "title": "Apresentação do Data Lake",
+      "months": "Meses 11–12",
+      "problem": "Apresente uma proposta formal de arquitetura e roadmap à gestão.",
+      "weeks": [
+        "S32",
+        "S44",
+        "S47",
+        "S48"
+      ],
+      "challenge": "Diagrama, evidências do piloto, custos, riscos, próximos passos e condição para produção."
+    }
+  ]
+}
